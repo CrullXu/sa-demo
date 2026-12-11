@@ -373,6 +373,11 @@ canvas.orb{display:block;pointer-events:none}
 #login .in > :nth-child(n+5){animation-delay:.34s}
 #login .in > :nth-child(n+8){animation-delay:.44s}
 #login .enter{transition:transform .15s}
+#login .lang{position:absolute;right:28px;top:calc(77px + env(safe-area-inset-top));display:flex;align-items:center;gap:6px;font-size:13px;line-height:1;color:rgba(255,255,255,.78);padding:8px 12px;border:.8px solid rgba(255,255,255,.26);border-radius:999px}
+#login .lang:active{opacity:.6}
+/* 英文比中文长：窄屏上一行放不下的小字收尾用省略号，不折行 */
+html[lang=en] .ws small{font-size:10.5px;letter-spacing:-.2px;white-space:nowrap}
+html[lang=en] .row .m{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #login .enter:active{transform:scale(.98)}
 #shell.fx-enter .brand{animation:focus .6s .05s cubic-bezier(.2,.7,.2,1) backwards}
 #shell.fx-enter #desk-body > *{animation:focus .6s .44s cubic-bezier(.2,.7,.2,1) backwards}
@@ -429,6 +434,7 @@ canvas.orb{display:block;pointer-events:none}
   如果你一直停在这段话，说明现在的打开方式没有运行网页脚本，体验不了。
   <p>请点右上角「…」，选择「在浏览器打开」（Safari 或 Chrome），再试一次。</p>
   <p>这个网页是一份演示，不连公司服务器，不需要账号和密码。</p>
+  <p lang="en">If you keep seeing this, the page’s script is not running here. Tap “…” and choose “Open in browser” (Safari or Chrome).</p>
 </div>
 <div id="app" hidden>
   <section id="login" hidden></section>
@@ -467,13 +473,42 @@ window.addEventListener('error', function (event) {
   if (!box || !box.hidden) return;
   var note = document.createElement('div');
   note.id = 'nojs';
-  note.textContent = '这个网页在当前的打开方式下没有跑起来。请点右上角「…」，选择「在浏览器打开」，再试一次。（' + (event.message || '脚本出错') + '）';
+  note.textContent = '这个网页在当前的打开方式下没有跑起来。请点右上角「…」，选择「在浏览器打开」，再试一次。 / This page did not start here. Open it in Safari or Chrome.（' + (event.message || 'script error') + '）';
   document.body.appendChild(note);
 });
 
-// ---------- 演示材料（和 iPhone 演示版用的是同一份） ----------
-var CAT = {"identity":{"name":"Crull Xu","staffID":"DEMO-001","department":"综合办公室","note":"演示身份，不是公司账号。工号和部门是演示用的。"},"workspaces":[{"id":"ws-office","name":"综合办公","note":"日常事务、会议和记录"},{"id":"ws-research","name":"行业研究","note":"公告、行业资料和研究简报"}],"samples":[{"id":"sample-a","name":"本周工作记录.txt","output":"本周工作记录·整理.md","note":"虚构的一周事务记录，9 行","content":"周一 | 已完成 | 整理上周部门例会纪要并发给各组\n周一 | 已完成 | 核对 11 月差旅报销单 12 张\n周二 | 进行中 | 起草年终总结提纲\n周二 | 已完成 | 更新办公用品领用台账\n周三 | 待办 | 预订下周一部门例会的会议室\n周三 | 已完成 | 回复行政服务热线留言 6 条\n周四 | 进行中 | 汇总各组 12 月值班表\n周四 | 待办 | 提醒各组周五前提交固定资产盘点表\n周五 | 已完成 | 归档本周收发文登记\n"},{"id":"sample-b","name":"来访登记.txt","output":"来访登记·整理.md","note":"虚构的来访登记，6 行","content":"12月7日 | 已完成 | 接待设备维保人员，检查三楼空调\n12月8日 | 已完成 | 接待快递公司对账\n12月8日 | 待办 | 回电预约参观的学校老师，确认人数\n12月9日 | 进行中 | 陪同装修公司勘察茶水间\n12月9日 | 已完成 | 接待绿植养护人员\n12月10日 | 待办 | 给下周来访的审计人员办临时门禁\n"},{"id":"sample-c","name":"空白文档.txt","output":"空白文档·整理.md","note":"一份空文件，用来演示办不成的情况","content":""}],"articles":[{"id":"hkex-spreads-phase2","kind":"交易所公告","publisher":"香港交易所","published":"2026-07-14","title":"港股最低上落价位下调第二阶段：0.5 至 10 元价位档减半","dek":"0.5–10 港元价位档的最低上落价位由 0.01 元降至 0.005 元，2026 年 8 月 3 日起实施。","body":["港交所把证券市场最低上落价位的下调分成两个阶段。第一阶段在 2025 年 8 月 4 日实施：10–20 元价位档由 0.02 元降至 0.01 元，降 50%；20–50 元价位档由 0.05 元降至 0.02 元，降 60%。","第二阶段在 2026 年 8 月 3 日实施：0.5–10 元价位档由 0.01 元降至 0.005 元，降 50%。适用证券的范围和第一阶段相同。","适用证券包括股本证券、房地产投资信托基金和股本权证等。交易所买卖产品、债务证券、股票期权和结构性产品不在范围内。","港交所在 2026 年前九个月业绩公告里说，初步检视显示第一阶段的效果在第二阶段之后得以保持，第二阶段涉及的股票，买卖差价成本的降幅大于未受影响的股票。"],"figures":[{"label":"第二阶段实施日","value":"2026-08-03"},{"label":"0.5–10 元价位档","value":"0.01 → 0.005 元"},{"label":"第一阶段实施日","value":"2025-08-04"}],"points":["2026 年 8 月 3 日起，0.5–10 港元价位档的最低上落价位由 0.01 元降到 0.005 元。","第一阶段已在 2025 年 8 月 4 日实施，涉及 10–20 元和 20–50 元两个价位档。","交易所买卖产品、债务证券、股票期权和结构性产品不在适用范围内。"],"sources":[{"publisher":"香港交易所","title":"Reduction of Minimum Spreads（专题页，2026-07-14 更新）","url":"https://www.hkex.com.hk/Services/Trading/Securities/Overview/Trading-Mechanism/Reduction-of-Minimum-Spreads?sc_lang=en"},{"publisher":"香港联合交易所","title":"通告 CT/104/26（2026-07-14）","url":"https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/CT10426E.pdf"},{"publisher":"香港交易所","title":"2026 年前九个月业绩公告（2026-11-06）","url":"https://www.hkex.com.hk/-/media/HKEX-Market/News/News-Release/2026/261106news/261106news_e.pdf"}],"retrieved":"2026-12-10"},{"id":"sfc-awmas-2025","kind":"监管调查","publisher":"香港证监会","published":"2026-07-02","title":"证监会调查：香港管理资产 2025 年增长 20%，升至 42.2 万亿港元","dek":"《2025 年资产及财富管理活动调查》显示，管理资产总值超过 2021 年的前高。","body":["香港证监会在 2026 年 7 月 2 日发布《2025 年资产及财富管理活动调查》。2025 年管理资产总值按年增长 20%，升至 42.2 万亿港元（约 5.4 万亿美元），超过 2021 年 35.5 万亿港元的前高。","全年净资金流入按年增长 193%，达到 2.1 万亿港元（约 2,650 亿美元），连续第三年增长。","分业务看，资产管理及基金顾问业务的管理资产增长 19%，至 31 万亿港元；私人银行及私人财富管理业务增长 24%，至 12.9 万亿港元。","证监会认可的香港注册基金，资产净值在 2025 年底增长 38%，至 2.3 万亿港元；到 2026 年 5 月底再增长 13%，至 2.6 万亿港元。","来自内地和香港以外的投资者近年占管理资产总值的 54% 以上。2025 年，香港的资产管理人把 56% 的管理资产投向内地和香港以外的市场。"],"figures":[{"label":"管理资产总值","value":"42.2 万亿港元"},{"label":"按年增长","value":"20%"},{"label":"净资金流入","value":"2.1 万亿港元"}],"points":["2025 年香港管理资产总值增长 20%，升至 42.2 万亿港元，超过 2021 年 35.5 万亿港元的前高。","净资金流入增长 193%，达到 2.1 万亿港元，连续第三年增长。","私人银行及私人财富管理业务增长 24%，至 12.9 万亿港元。"],"sources":[{"publisher":"香港证监会","title":"新闻稿 26PR103（2026-07-02）","url":"https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR103"}],"retrieved":"2026-12-10"},{"id":"idc-wearables-2026q2","kind":"行业数据","publisher":"IDC","published":"2026 年二季度","title":"IDC：二季度全球可穿戴设备出货约 1.48 亿台，戒指出货增长 37.6%","dek":"耳戴设备仍占六成以上，手表和手环下滑，眼镜和戒指增长最快。","body":["IDC 的全球可穿戴设备季度跟踪显示，2026 年二季度全球出货约 1.48 亿台，同比增长 2.7%，环比增长 1.5%。","耳戴设备占出货量的 64.9%，同比增长 5.4%。智能手表同比下降 4.2%，份额 25.0%；手环下降 4.7%，份额 7.4%。","新形态增长最快。眼镜同比增长 54.0%，份额 1.7%；戒指增长 37.6%，份额 0.8%。Oura 占戒指出货的 67.0%，Meta 占眼镜出货的 78.4%。","厂商份额：苹果 15.5%，小米 11.7%，华为 10.9%，三星 6.8%。","IDC 预测 2026 年全年出货约 6.25 亿台，增长 1.7%。其中戒指预计增长 18.5%，眼镜预计增长 35.2%。"],"figures":[{"label":"二季度出货","value":"约 1.48 亿台"},{"label":"同比","value":"+2.7%"},{"label":"戒指出货同比","value":"+37.6%"}],"points":["2026 年二季度全球可穿戴设备出货约 1.48 亿台，同比增长 2.7%。","戒指出货同比增长 37.6%，份额 0.8%，其中 Oura 占 67.0%。","IDC 预测 2026 年戒指出货增长 18.5%，眼镜增长 35.2%。"],"sources":[{"publisher":"IDC","title":"Wearable Devices Market Insights（2026Q2 版）","url":"https://www.idc.com/promo/wearablevendor/"}],"retrieved":"2026-12-10"}]};
-var VERSION = '2.0 (1) · 网页';
+// ---------- 语言：中文、English ----------
+// 先看网址里的 ?lang=，再看上次选的，最后看手机的语言（中文以外都给英文）。
+var LANG = (function () {
+  var m = /[?&]lang=(en|zh)\b/.exec(location.search || '');
+  if (m) return m[1];
+  try {
+    var saved = JSON.parse(localStorage.getItem('sophon-agent-web-demo-v1') || 'null');
+    if (saved && (saved.lang === 'en' || saved.lang === 'zh')) return saved.lang;
+  } catch (e) {}
+  return /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+})();
+var EN = LANG === 'en';
+function Z(zh, en) { return EN ? en : zh; }
+// 界面上的字都用中文写在代码里；英文版按下面这张表逐段换掉。
+var DICT = {"工作区":"Workspace","任务":"Tasks","资讯":"News","移除材料":"Remove material","工作区文件":"Workspace files","手机文件":"Phone file","手机照片":"Phone photo","演示样件":"Demo sample","要写文件，等你点头":"Will write a file — needs your OK","进行中，可以先去忙别的":"In progress — you can do other things","没办成":"Failed","你没有允许，没有办":"Not allowed, so not done","成果：":"Output: ","未接入「":"Not connected: “","」，没有去查":"” — not queried","轮":"rounds","还没看":"Unread","演示环境 · 本机样件":"Demo · local samples","等你点头":"Needs your OK","进行中":"In progress","待查看":"To review","搜任务和文件":"Search tasks and files","桌上还没有事":"Nothing on the desk yet","说一件事，Sophon 去办，你可以先忙别的。办好了会出现在「待查看」。":"Say what you need. Sophon gets on with it while you do other things. When it is done, it shows up under “To review”.","整理一份工作记录":"Tidy up a work log","附上演示样件，办好后生成一份文件":"Attaches a demo sample and produces a file","问一件要查公司数据的事":"Ask something that needs company data","演示版没接数据工具，会如实告诉你":"Data tools are not connected; the demo says so plainly","更早的":"Earlier","全部 {n} 件":"All {n} tasks","第 {n} 轮":"Round {n}","{t} 发起":"Started {t}","成果文件按工作区存放。新任务默认记在选中的工作区。":"Output files are kept by workspace. New tasks go to the selected workspace by default.","份文件 ·":"files ·","件事":"tasks","文件":"Files","这个工作区还没有文件":"No files in this workspace yet","带材料的任务办好后，成果会存到这里。":"When a task with material is done, its output is saved here.","这个工作区还没有任务":"No tasks in this workspace yet","到「任务」页发起一件，存放处选这个工作区。":"Start one on the Tasks page and pick this workspace.","· 出自「":"· from “","一个任务":"a task","」":"”","条公开资料，不是实时推送":"public items, not live","公司的新闻源和行情还没有接入。这里的内容是公开原文的中文摘录，供演示「读完接着问」这条路。":"Company news feeds and market data are not connected yet. These are English summaries of public originals, here to show the “read, then ask” flow.","网页体验版":"Web preview","把事交给 Sophon，":"Hand it to Sophon,","办好了回来看。":"come back when it’s done.","演示身份":"Demo identity","不需要密码。内容都在这个网页里，不连公司服务器。":"No password needed. Everything stays in this page; nothing connects to company servers.","进入":"Enter","公司账号登录":"Company sign-in","待公司提供测试环境":"Awaiting test environment","发起":"Sent","已取消":"Cancelled","进行":"Working","完成":"Done","在浏览器打开原文":"Open the original in browser","你 ·":"You ·","Sophon 打算做这两件事：":"Sophon plans to do two things:","读取":"Read","新建":"Create","存到「":"Save to “","不会改动别的文件。不允许的话，这一轮就不办。":"No other file will be changed. If you don’t allow it, this round is not done.","不允许":"Don’t allow","允许并开始":"Allow & start","正在办。办好后结果会出现在这里，不用守着。":"Working on it. The result will appear here; no need to wait around.","未接入":"Not connected","没有发起查询，没有产生费用。":"No query was made and no cost was incurred.","演示答复 · 摘自预置的公开资料":"Demo reply · from preloaded public material","演示答复 · 按记录原样报出，没有使用模型":"Demo reply · reported from records, no model used","演示答复 · 没有读手机里的材料":"Demo reply · phone material was not read","打开":"Open","出处":"Sources","这一轮没办成。":"This round failed.","改一改再试":"Edit and retry","没有读材料，也没有生成文件。":"No material was read and no file was created.","再办一次":"Run it again","找不到这件事":"Task not found","它可能已经被清掉了。回到任务页看看。":"It may have been cleared. Go back to the Tasks page.","这件事要写文件，在等你点头。":"This task will write a file and is waiting for your OK.","正在办。可以先去忙别的，办好了在任务页的「待查看」里。":"Working on it. You can do other things; it will be under “To review” on the Tasks page.","办好了。可以在下面接着说。":"Done. You can carry on below.","这一轮没办成。原因在下面，可以改一改再试。":"This round failed. The reason is below; edit and try again.","你没有允许，这一轮没有办，也没有生成文件。":"You didn’t allow it, so this round was not done and no file was created.","添加材料":"Add material","接着说":"Carry on","发送":"Send","这份文件没打开":"This file could not be opened","它已经不在工作区里了。":"It is no longer in the workspace.","出自任务「":"From task “","找不到这条资讯":"Item not found","演示样件。内容是公开原文的中文摘录，检索于":"Demo sample. An English summary of the public original, retrieved","，以原文为准。":". The original prevails.","就这条接着问":"Ask about this","没有找到「":"Nothing found for “","」。":"”.","还没有任务。":"No tasks yet.","全部任务":"All tasks","搜索":"Search","跟随系统":"System","浅色":"Light","深色":"Dark","偏好":"Preferences","外观":"Appearance","默认工作区":"Default workspace","触感反馈":"Haptics","切换页面、任务办好时轻震一下":"A light tap when switching pages or when a task is done","这个浏览器不支持震动，开关不起作用":"This browser does not support vibration; the switch has no effect","办好后通知":"Notify when done","新任务默认存到「默认工作区」，发起时还可以改。通知要等接入公司的推送。":"New tasks are saved to the default workspace; you can change it when you start one. Notifications need the company push service.","账号":"Account","和电脑端接着同一件事":"Same task on desktop","修改密码":"Change password","在电脑端办":"On desktop","连接":"Connection","演示服务":"Demo service","不需要，规则在这个网页里":"Not needed; rules are in this page","模型":"Model","未接入，按固定规则答复":"Not connected; fixed-rule replies","数据存放":"Data stored in","这台手机的浏览器":"This phone’s browser","只在这次打开期间":"This session only","当前的打开方式不允许网页保存内容，关掉后办过的事不会留下。用浏览器打开可以保留。":"This viewer does not let the page save anything, so tasks are gone once you close it. Open it in a browser to keep them.","能力":"Capabilities","公司数据工具":"Company data tools","天眼查、Bloomberg 数据等，演示版未接入":"Tianyancha, Bloomberg data and more; not connected in the demo","留在电脑端的功能":"Desktop-only features","管理后台、终端、PPT 工作台等":"Admin console, terminal, slides workbench and more","关于":"About","关于这个演示":"About this demo","哪些是真的，哪些是替身":"What is real and what is a stand-in","版本":"Version","清空演示数据，重新开始":"Clear demo data and start over","退出登录":"Sign out","退出后回到登录页。办过的事和文件留在这台手机的浏览器里，再进来还在。":"Signing out returns to the sign-in page. Tasks and files stay in this phone’s browser and are still there when you come back.","设置":"Settings","这些工具在电脑端的 Sophon Agent 里已经有，由公司统一配置。演示版没有接入：问到相关的事，Sophon 会直接说明没有去查，不会产生查询或费用。":"These tools already exist in Sophon Agent on desktop and are configured by the company. The demo is not connected to them: when you ask something that needs one, Sophon says plainly that nothing was looked up, and no query or cost is incurred.","天眼查":"Tianyancha","查内地企业的主体信息、股东和诉讼。":"Looks up Mainland company profiles, shareholders and litigation.","Bloomberg 数据（Sophon Big Data）":"Bloomberg data (Sophon Big Data)","查证券的参考数据、历史价格和分红记录。不是实时行情，也不是新闻。":"Looks up reference data, historical prices and dividend records for securities. Not live quotes, not news.","香港开放数据":"Hong Kong open data","查 DATA.GOV.HK 上的数据集和公开文件。":"Looks up datasets and public documents on DATA.GOV.HK.","GLEIF 法人识别":"GLEIF legal entity lookup","核对法人识别编码（LEI）和已申报的母子公司关系。":"Checks Legal Entity Identifiers (LEI) and reported parent–subsidiary relationships.","腾讯会议":"Tencent Meeting","管理会议和会议资料，需要本人先授权。":"Manages meetings and meeting materials; needs your own authorisation first.","下面这些在电脑端使用，手机上不做。":"These are used on desktop and are not offered on the phone.","管理后台":"Admin console","账号、Skill 和插件的分发与管理。":"Distribution and management of accounts, Skills and plugins.","服务器终端":"Server terminal","在自己的工作目录里运行命令。":"Runs commands in your own working directory.","接管本人浏览器":"Browser control","让 Sophon 操作自己电脑上的 Chrome 或 Edge。":"Lets Sophon operate Chrome or Edge on your own computer.","PPT 工作台":"Slides workbench","生成和修改演示文稿。":"Creates and edits presentations.","Sophon Agent 手机体验版（网页）。它照着 iPhone 演示版 2.0 做，方便在手机上点开就试。它只是一个网页文件，不连公司服务器，不调用模型。":"Sophon Agent mobile preview (web). It follows the iPhone demo 2.0, so you can try it on a phone with one tap. It is a single web page: it does not connect to company servers or call a model.","真的在这个网页里发生":"Really happens in this page","发起、点头、取消":"Start, allow, cancel","每一步都记在这台手机的浏览器里，退出再进、关掉重开都还在。":"Every step is kept in this phone’s browser and survives signing out or closing the page.","整理样件并生成文件":"Tidy a sample and produce a file","网页里的规则逐行归类演示样件，生成一份文件，存进所选工作区。":"Rules in the page sort the demo sample line by line, produce a file and save it to the chosen workspace.","切走再回来":"Leave and come back","每件事定为 5 秒办完。切走或关掉网页后再回来，按到点的时间给出同一份结果。":"Each task takes 5 seconds. Leave or close the page and come back: you get the same result, stamped with the time it was due.","替身":"Stand-ins","不需要密码，不代表公司账号的登录方式。":"No password needed. This is not how company sign-in will work.","答复":"Replies","按固定规则生成，不是模型写的。":"Produced by fixed rules, not written by a model.","三条公开资料的中文摘录，不是实时新闻源。":"English summaries of three public items, not a live news feed.","这个网页":"This page","它不是 iPhone App。滑动、键盘和返回用的是浏览器的，手感和原生 App 不一样。":"It is not the iPhone app. Swipes, the keyboard and Back are the browser’s, so it feels different from a native app.","手机里的照片和文件":"Photos and files on the phone","只取名字，不读内容，也不上传。":"Only the name is taken. Content is not read or uploaded.","还没验证":"Not verified yet","公司账号、真实模型、数据工具":"Company accounts, the real model, data tools","要等公司提供测试环境。":"Waiting for a company test environment.","iPhone 原生 App":"Native iPhone app","目前只在模拟器里验证过，没有装到真机。":"Verified in the simulator only so far, not on a real device.","手机和电脑接着同一件事":"Same task on phone and desktop","需要公司的会话接口。":"Needs the company session API.","清空":"Clear","返回":"Back","办完这一轮后可以接着说":"Round in progress…","接着说…":"Carry on…","工作区里还没有文件。带材料的任务办好后，成果会出现在这里。":"No files in the workspaces yet. When a task with material is done, its output shows up here.","还没有别的任务可以带进来。":"No other task to bring in yet.","收起":"Hide","预览":"Preview","（这份文件是空的）":"(This file is empty)","拍照":"Camera","照片":"Photos","手机里的照片和文件只带名字进来，内容不会离开这台手机。":"Photos and files from the phone come in by name only. Their content never leaves this phone.","从 Sophon 里选":"Pick from Sophon","办好的成果，可以再拿来用":"Finished output you can use again","最近的任务":"Recent tasks","把一件办过的事带进来":"Bring in a task you have run","演示用的虚构材料":"Made-up material for the demo","公司数据":"Company data","企业主体、股东、诉讼":"Company profiles, shareholders, litigation","Bloomberg 数据":"Bloomberg data","证券参考数据、历史价格、分红":"Reference data, historical prices, dividends","DATA.GOV.HK 的数据集":"Datasets on DATA.GOV.HK","LEI 和母子公司关系":"LEI and parent–subsidiary links","这些工具电脑端已经有，由公司统一配置。演示版没接：问到相关的事，Sophon 会如实说没有去查，不产生查询或费用。":"These tools already exist on desktop and are configured by the company. The demo is not connected: when you ask something that needs one, Sophon says plainly that nothing was looked up, and no query or cost is incurred.","添加":"Add","关闭":"Close","取消":"Cancel","退出演示身份？":"Sign out of the demo identity?","清空这台手机上办过的事、文件和草稿，回到登录页？":"Clear the tasks, files and drafts on this phone and return to the sign-in page?","清空并重新开始":"Clear and start over","整理这份工作记录":"Tidy up this work log","查一下腾讯控股的股东":"Look up the shareholders of Tencent Holdings","读一下这条，告诉我要点和要留意的地方。":"Read this and tell me the key points and what to watch for.","刚拍的照片.jpg":"New photo.jpg","相册照片.":"Library photo.","办好了":"Done","状态待确认":"Unknown","说说要办的事…":"What needs doing…","说说要办的事":"What needs doing"};
+var HAN = /[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/;
+function seg(text) {
+  if (!HAN.test(text)) return text;
+  var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text), hit = DICT[m[2]];
+  return hit == null ? text : m[1] + hit + m[3];
+}
+function T(html) {
+  if (!EN) return html;
+  return html.replace(/(^|>)([^<>]+)(?=<|$)/g, function (all, lead, text) { return lead + seg(text); })
+    .replace(/((?:aria-label|placeholder)=")([^"]*)(?=")/g, function (all, lead, text) { return lead + seg(text); });
+}
+
+// ---------- 演示材料（和 iPhone 演示版用的是同一份；英文版另有一份译文） ----------
+var CAT_ZH = {"identity":{"name":"Crull Xu","staffID":"DEMO-001","department":"综合办公室","note":"演示身份，不是公司账号。工号和部门是演示用的。"},"workspaces":[{"id":"ws-office","name":"综合办公","note":"日常事务、会议和记录"},{"id":"ws-research","name":"行业研究","note":"公告、行业资料和研究简报"}],"samples":[{"id":"sample-a","name":"本周工作记录.txt","output":"本周工作记录·整理.md","note":"虚构的一周事务记录，9 行","content":"周一 | 已完成 | 整理上周部门例会纪要并发给各组\n周一 | 已完成 | 核对 11 月差旅报销单 12 张\n周二 | 进行中 | 起草年终总结提纲\n周二 | 已完成 | 更新办公用品领用台账\n周三 | 待办 | 预订下周一部门例会的会议室\n周三 | 已完成 | 回复行政服务热线留言 6 条\n周四 | 进行中 | 汇总各组 12 月值班表\n周四 | 待办 | 提醒各组周五前提交固定资产盘点表\n周五 | 已完成 | 归档本周收发文登记\n"},{"id":"sample-b","name":"来访登记.txt","output":"来访登记·整理.md","note":"虚构的来访登记，6 行","content":"12月7日 | 已完成 | 接待设备维保人员，检查三楼空调\n12月8日 | 已完成 | 接待快递公司对账\n12月8日 | 待办 | 回电预约参观的学校老师，确认人数\n12月9日 | 进行中 | 陪同装修公司勘察茶水间\n12月9日 | 已完成 | 接待绿植养护人员\n12月10日 | 待办 | 给下周来访的审计人员办临时门禁\n"},{"id":"sample-c","name":"空白文档.txt","output":"空白文档·整理.md","note":"一份空文件，用来演示办不成的情况","content":""}],"articles":[{"id":"hkex-spreads-phase2","kind":"交易所公告","publisher":"香港交易所","published":"2026-07-14","title":"港股最低上落价位下调第二阶段：0.5 至 10 元价位档减半","dek":"0.5–10 港元价位档的最低上落价位由 0.01 元降至 0.005 元，2026 年 8 月 3 日起实施。","body":["港交所把证券市场最低上落价位的下调分成两个阶段。第一阶段在 2025 年 8 月 4 日实施：10–20 元价位档由 0.02 元降至 0.01 元，降 50%；20–50 元价位档由 0.05 元降至 0.02 元，降 60%。","第二阶段在 2026 年 8 月 3 日实施：0.5–10 元价位档由 0.01 元降至 0.005 元，降 50%。适用证券的范围和第一阶段相同。","适用证券包括股本证券、房地产投资信托基金和股本权证等。交易所买卖产品、债务证券、股票期权和结构性产品不在范围内。","港交所在 2026 年前九个月业绩公告里说，初步检视显示第一阶段的效果在第二阶段之后得以保持，第二阶段涉及的股票，买卖差价成本的降幅大于未受影响的股票。"],"figures":[{"label":"第二阶段实施日","value":"2026-08-03"},{"label":"0.5–10 元价位档","value":"0.01 → 0.005 元"},{"label":"第一阶段实施日","value":"2025-08-04"}],"points":["2026 年 8 月 3 日起，0.5–10 港元价位档的最低上落价位由 0.01 元降到 0.005 元。","第一阶段已在 2025 年 8 月 4 日实施，涉及 10–20 元和 20–50 元两个价位档。","交易所买卖产品、债务证券、股票期权和结构性产品不在适用范围内。"],"sources":[{"publisher":"香港交易所","title":"Reduction of Minimum Spreads（专题页，2026-07-14 更新）","url":"https://www.hkex.com.hk/Services/Trading/Securities/Overview/Trading-Mechanism/Reduction-of-Minimum-Spreads?sc_lang=en"},{"publisher":"香港联合交易所","title":"通告 CT/104/26（2026-07-14）","url":"https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/CT10426E.pdf"},{"publisher":"香港交易所","title":"2026 年前九个月业绩公告（2026-11-06）","url":"https://www.hkex.com.hk/-/media/HKEX-Market/News/News-Release/2026/261106news/261106news_e.pdf"}],"retrieved":"2026-12-10"},{"id":"sfc-awmas-2025","kind":"监管调查","publisher":"香港证监会","published":"2026-07-02","title":"证监会调查：香港管理资产 2025 年增长 20%，升至 42.2 万亿港元","dek":"《2025 年资产及财富管理活动调查》显示，管理资产总值超过 2021 年的前高。","body":["香港证监会在 2026 年 7 月 2 日发布《2025 年资产及财富管理活动调查》。2025 年管理资产总值按年增长 20%，升至 42.2 万亿港元（约 5.4 万亿美元），超过 2021 年 35.5 万亿港元的前高。","全年净资金流入按年增长 193%，达到 2.1 万亿港元（约 2,650 亿美元），连续第三年增长。","分业务看，资产管理及基金顾问业务的管理资产增长 19%，至 31 万亿港元；私人银行及私人财富管理业务增长 24%，至 12.9 万亿港元。","证监会认可的香港注册基金，资产净值在 2025 年底增长 38%，至 2.3 万亿港元；到 2026 年 5 月底再增长 13%，至 2.6 万亿港元。","来自内地和香港以外的投资者近年占管理资产总值的 54% 以上。2025 年，香港的资产管理人把 56% 的管理资产投向内地和香港以外的市场。"],"figures":[{"label":"管理资产总值","value":"42.2 万亿港元"},{"label":"按年增长","value":"20%"},{"label":"净资金流入","value":"2.1 万亿港元"}],"points":["2025 年香港管理资产总值增长 20%，升至 42.2 万亿港元，超过 2021 年 35.5 万亿港元的前高。","净资金流入增长 193%，达到 2.1 万亿港元，连续第三年增长。","私人银行及私人财富管理业务增长 24%，至 12.9 万亿港元。"],"sources":[{"publisher":"香港证监会","title":"新闻稿 26PR103（2026-07-02）","url":"https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR103"}],"retrieved":"2026-12-10"},{"id":"idc-wearables-2026q2","kind":"行业数据","publisher":"IDC","published":"2026 年二季度","title":"IDC：二季度全球可穿戴设备出货约 1.48 亿台，戒指出货增长 37.6%","dek":"耳戴设备仍占六成以上，手表和手环下滑，眼镜和戒指增长最快。","body":["IDC 的全球可穿戴设备季度跟踪显示，2026 年二季度全球出货约 1.48 亿台，同比增长 2.7%，环比增长 1.5%。","耳戴设备占出货量的 64.9%，同比增长 5.4%。智能手表同比下降 4.2%，份额 25.0%；手环下降 4.7%，份额 7.4%。","新形态增长最快。眼镜同比增长 54.0%，份额 1.7%；戒指增长 37.6%，份额 0.8%。Oura 占戒指出货的 67.0%，Meta 占眼镜出货的 78.4%。","厂商份额：苹果 15.5%，小米 11.7%，华为 10.9%，三星 6.8%。","IDC 预测 2026 年全年出货约 6.25 亿台，增长 1.7%。其中戒指预计增长 18.5%，眼镜预计增长 35.2%。"],"figures":[{"label":"二季度出货","value":"约 1.48 亿台"},{"label":"同比","value":"+2.7%"},{"label":"戒指出货同比","value":"+37.6%"}],"points":["2026 年二季度全球可穿戴设备出货约 1.48 亿台，同比增长 2.7%。","戒指出货同比增长 37.6%，份额 0.8%，其中 Oura 占 67.0%。","IDC 预测 2026 年戒指出货增长 18.5%，眼镜增长 35.2%。"],"sources":[{"publisher":"IDC","title":"Wearable Devices Market Insights（2026Q2 版）","url":"https://www.idc.com/promo/wearablevendor/"}],"retrieved":"2026-12-10"}]};
+var CAT_EN = {"identity":{"name":"Crull Xu","staffID":"DEMO-001","department":"General Office","note":"Demo identity, not a company account. The staff ID and department are for the demo only."},"workspaces":[{"id":"ws-office","name":"General Office","note":"Daily affairs, meetings and records"},{"id":"ws-research","name":"Industry Research","note":"Filings, industry materials and research briefs"}],"samples":[{"id":"sample-a","name":"Weekly work log.txt","output":"Weekly work log · tidied.md","note":"A made-up week of office tasks, 9 lines","content":"Mon | Done | Write up last week's department meeting minutes and send them to all teams\nMon | Done | Check 12 travel expense claims for November\nTue | In progress | Draft the outline of the year-end summary\nTue | Done | Update the office supplies register\nWed | To do | Book a meeting room for next Monday's department meeting\nWed | Done | Reply to 6 messages on the admin service hotline\nThu | In progress | Compile the December duty roster from all teams\nThu | To do | Remind all teams to hand in the fixed-asset count sheet by Friday\nFri | Done | File this week's incoming and outgoing document register\n"},{"id":"sample-b","name":"Visitor log.txt","output":"Visitor log · tidied.md","note":"A made-up visitor log, 6 lines","content":"Dec 7 | Done | Receive the equipment maintenance crew to check the 3rd-floor air conditioning\nDec 8 | Done | Receive the courier company for account reconciliation\nDec 8 | To do | Call back the school teacher who asked to visit and confirm the headcount\nDec 9 | In progress | Accompany the renovation company to survey the pantry\nDec 9 | Done | Receive the plant care staff\nDec 10 | To do | Arrange temporary access passes for the auditors visiting next week\n"},{"id":"sample-c","name":"Blank document.txt","output":"Blank document · tidied.md","note":"An empty file, to show what happens when a task cannot be done","content":""}],"articles":[{"id":"hkex-spreads-phase2","kind":"Exchange notice","publisher":"HKEX","published":"2026-07-14","title":"HKEX minimum spreads, phase 2: tick size halved for the HK$0.5–10 band","dek":"The minimum spread for the HK$0.5–10 price band goes from HK$0.01 to HK$0.005, effective 3 August 2026.","body":["HKEX is reducing minimum spreads in the securities market in two phases. Phase 1 took effect on 4 August 2025: the HK$10–20 band went from HK$0.02 to HK$0.01, a 50% cut; the HK$20–50 band went from HK$0.05 to HK$0.02, a 60% cut.","Phase 2 takes effect on 3 August 2026: the HK$0.5–10 band goes from HK$0.01 to HK$0.005, a 50% cut. The securities covered are the same as in phase 1.","Covered securities include equities, real estate investment trusts and equity warrants. Exchange traded products, debt securities, stock options and structured products are not covered.","In its results announcement for the first nine months of 2026, HKEX said a preliminary review showed the effects of phase 1 were sustained after phase 2, and that stocks covered by phase 2 saw a larger fall in bid-ask spread costs than unaffected stocks."],"figures":[{"label":"Phase 2 effective","value":"2026-08-03"},{"label":"HK$0.5–10 band","value":"HK$0.01 → 0.005"},{"label":"Phase 1 effective","value":"2025-08-04"}],"points":["From 3 August 2026, the minimum spread for the HK$0.5–10 band goes from HK$0.01 to HK$0.005.","Phase 1 took effect on 4 August 2025 and covered the HK$10–20 and HK$20–50 bands.","Exchange traded products, debt securities, stock options and structured products are not covered."],"sources":[{"publisher":"HKEX","title":"Reduction of Minimum Spreads (topic page, updated 2026-07-14)","url":"https://www.hkex.com.hk/Services/Trading/Securities/Overview/Trading-Mechanism/Reduction-of-Minimum-Spreads?sc_lang=en"},{"publisher":"SEHK","title":"Circular CT/104/26 (2026-07-14)","url":"https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/CT10426E.pdf"},{"publisher":"HKEX","title":"Results announcement for the first nine months of 2026 (2026-11-06)","url":"https://www.hkex.com.hk/-/media/HKEX-Market/News/News-Release/2026/261106news/261106news_e.pdf"}],"retrieved":"2026-12-10"},{"id":"sfc-awmas-2025","kind":"Regulator survey","publisher":"SFC","published":"2026-07-02","title":"SFC survey: Hong Kong assets under management up 20% in 2025 to HK$42.2 trillion","dek":"The Asset and Wealth Management Activities Survey 2025 shows total assets under management above the previous peak of 2021.","body":["The SFC published its Asset and Wealth Management Activities Survey 2025 on 2 July 2026. Total assets under management grew 20% year on year in 2025 to HK$42.2 trillion (about US$5.4 trillion), above the previous peak of HK$35.5 trillion in 2021.","Net fund inflows for the year grew 193% year on year to HK$2.1 trillion (about US$265 billion), the third straight year of growth.","By business, assets under the asset management and fund advisory business grew 19% to HK$31 trillion; the private banking and private wealth management business grew 24% to HK$12.9 trillion.","The net asset value of SFC-authorised funds domiciled in Hong Kong grew 38% to HK$2.3 trillion at the end of 2025, and a further 13% to HK$2.6 trillion by the end of May 2026.","Investors from outside the Mainland and Hong Kong have accounted for more than 54% of total assets under management in recent years. In 2025, asset managers in Hong Kong invested 56% of assets under management in markets outside the Mainland and Hong Kong."],"figures":[{"label":"Total AUM","value":"HK$42.2 trillion"},{"label":"Year on year","value":"20%"},{"label":"Net fund inflows","value":"HK$2.1 trillion"}],"points":["Hong Kong's total assets under management grew 20% in 2025 to HK$42.2 trillion, above the previous peak of HK$35.5 trillion in 2021.","Net fund inflows grew 193% to HK$2.1 trillion, the third straight year of growth.","The private banking and private wealth management business grew 24% to HK$12.9 trillion."],"sources":[{"publisher":"SFC","title":"Press release 26PR103 (2026-07-02)","url":"https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR103"}],"retrieved":"2026-12-10"},{"id":"idc-wearables-2026q2","kind":"Industry data","publisher":"IDC","published":"Q2 2026","title":"IDC: about 148 million wearables shipped worldwide in Q2; ring shipments up 37.6%","dek":"Earwear still makes up more than 60%. Watches and wristbands fell; glasses and rings grew fastest.","body":["IDC's worldwide quarterly wearable device tracker shows about 148 million units shipped in Q2 2026, up 2.7% year on year and 1.5% quarter on quarter.","Earwear made up 64.9% of shipments, up 5.4% year on year. Smartwatches fell 4.2% to a 25.0% share; wristbands fell 4.7% to a 7.4% share.","New form factors grew fastest. Glasses grew 54.0% year on year to a 1.7% share; rings grew 37.6% to a 0.8% share. Oura had 67.0% of ring shipments and Meta had 78.4% of glasses shipments.","Vendor shares: Apple 15.5%, Xiaomi 11.7%, Huawei 10.9%, Samsung 6.8%.","IDC forecasts about 625 million units for full-year 2026, up 1.7%. Rings are forecast to grow 18.5% and glasses 35.2%."],"figures":[{"label":"Q2 shipments","value":"~148 million"},{"label":"Year on year","value":"+2.7%"},{"label":"Ring shipments YoY","value":"+37.6%"}],"points":["About 148 million wearables shipped worldwide in Q2 2026, up 2.7% year on year.","Ring shipments grew 37.6% year on year to a 0.8% share; Oura had 67.0% of them.","IDC forecasts ring shipments to grow 18.5% in 2026 and glasses 35.2%."],"sources":[{"publisher":"IDC","title":"Wearable Devices Market Insights (2026Q2 edition)","url":"https://www.idc.com/promo/wearablevendor/"}],"retrieved":"2026-12-10"}]};
+var CAT = EN ? CAT_EN : CAT_ZH;
+var VERSION = Z('2.0 (1) · 网页', '2.0 (1) · Web');
 var KEY = 'sophon-agent-web-demo-v1';
 var LATENCY = 5000;   // 每件事办 5 秒
 var WS = {}, SAMPLES = {}, ARTICLES = {};
@@ -506,14 +541,17 @@ function esc(value) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
 }
+var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function pad(n) { return n < 10 ? '0' + n : '' + n; }
 function clock(ms) { var d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
 function short(ms) {
   var d = new Date(ms);
-  return d.toDateString() === new Date().toDateString() ? clock(ms) : (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + clock(ms);
+  if (d.toDateString() === new Date().toDateString()) return clock(ms);
+  return (EN ? MONTHS[d.getMonth()] + ' ' + d.getDate() + ' ' : (d.getMonth() + 1) + '月' + d.getDate() + '日 ') + clock(ms);
 }
 function today() {
   var d = new Date();
+  if (EN) return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
   return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][d.getDay()];
 }
 function stamp(ms) {
@@ -525,7 +563,7 @@ function byteLength(text) {
   try { return new TextEncoder().encode(text).length; } catch (e) { return unescape(encodeURIComponent(text)).length; }
 }
 function uid(prefix) { S.seq += 1; return prefix + '-' + Date.now().toString(36) + '-' + S.seq; }
-function wsName(id) { return WS[id] ? WS[id].name : '工作区'; }
+function wsName(id) { return WS[id] ? WS[id].name : T('工作区'); }
 function findJob(id) { for (var i = 0; i < S.jobs.length; i++) if (S.jobs[i].id === id) return S.jobs[i]; return null; }
 function findFile(id) { for (var i = 0; i < S.files.length; i++) if (S.files[i].id === id) return S.files[i]; return null; }
 function last(job) { return job.rounds[job.rounds.length - 1]; }
@@ -591,73 +629,88 @@ function glyph(status, size) {
   return open + '<circle cx="12" cy="12" r="10" stroke="var(--tertiary)" stroke-width="1.7"/><path d="M7.5 12h9" stroke="var(--tertiary)" stroke-width="1.7" stroke-linecap="round"/></svg>';
 }
 function statusWord(status) {
-  return { confirm: '等你点头', working: '进行中', done: '办好了', failed: '没办成', cancelled: '已取消' }[status] || '状态待确认';
+  return { confirm: T('等你点头'), working: T('进行中'), done: T('办好了'), failed: T('没办成'), cancelled: T('已取消') }[status] || T('状态待确认');
 }
 
 // ---------- 演示规则：和 iPhone 演示版的本机服务是同一套，没有模型 ----------
-var STATES = ['已完成', '进行中', '待办'];
+var ST = EN ? { done: 'Done', doing: 'In progress', todo: 'To do' } : { done: '已完成', doing: '进行中', todo: '待办' };
+var STATE_OF = { '已完成': 'done', '进行中': 'doing', '待办': 'todo', 'done': 'done', 'in progress': 'doing', 'to do': 'todo' };
+// 关键词中英都认。小写的词不分大小写；大写的（如 LEI）要原样出现。
 var TOOLS = [
-  ['天眼查', ['天眼查', '股东', '工商', '诉讼', '尽调', '企业风险']],
-  ['Bloomberg 数据（Sophon Big Data）', ['彭博', 'Bloomberg', 'bloomberg', '股价', '行情', '收盘价', '分红']],
-  ['腾讯会议', ['腾讯会议', '约个会', '开个会', '订个会']],
-  ['香港开放数据', ['开放数据', 'DATA.GOV']],
-  ['GLEIF 法人识别', ['LEI', 'GLEIF']]
+  [Z('天眼查', 'Tianyancha'), ['天眼查', '股东', '工商', '诉讼', '尽调', '企业风险', 'tianyancha', 'shareholder', 'litigation', 'lawsuit', 'due diligence', 'company registry', 'corporate risk']],
+  [Z('Bloomberg 数据（Sophon Big Data）', 'Bloomberg data (Sophon Big Data)'), ['彭博', 'bloomberg', '股价', '行情', '收盘价', '分红', 'share price', 'stock price', 'closing price', 'dividend']],
+  [Z('腾讯会议', 'Tencent Meeting'), ['腾讯会议', '约个会', '开个会', '订个会', 'tencent meeting', 'schedule a meeting', 'set up a meeting', 'book a meeting']],
+  [Z('香港开放数据', 'Hong Kong open data'), ['开放数据', 'data.gov', 'open data']],
+  [Z('GLEIF 法人识别', 'GLEIF legal entity lookup'), ['LEI', 'gleif']]
 ];
-var LOCAL_KINDS = { photo: '照片', camera: '刚拍的照片', doc: '文件' };
-var DEFAULT_ANSWER = '收到。演示版没有接入公司模型，这里只会按固定规则办三类事：整理演示样件、读资讯样件、说明哪些数据工具还没接入。';
+var LOCAL_KINDS = EN ? { photo: 'photo', camera: 'photo you just took', doc: 'file' } : { photo: '照片', camera: '刚拍的照片', doc: '文件' };
+var DEFAULT_ANSWER = Z('收到。演示版没有接入公司模型，这里只会按固定规则办三类事：整理演示样件、读资讯样件、说明哪些数据工具还没接入。',
+  'Got it. The demo is not connected to the company model. It only handles three kinds of things by fixed rules: tidying a demo sample, reading a news sample, and telling you which data tools are not connected yet.');
 function Failure(message) { this.message = message; }
-function has(text, words) { for (var i = 0; i < words.length; i++) if (text.indexOf(words[i]) >= 0) return true; return false; }
+function has(text, words) {
+  var low = text.toLowerCase();
+  for (var i = 0; i < words.length; i++) if (text.indexOf(words[i]) >= 0 || low.indexOf(words[i]) >= 0) return true;
+  return false;
+}
 function parseRecord(content) {
   var items = [], unknown = [];
   content.split('\n').forEach(function (raw) {
     var line = raw.trim();
     if (!line) return;
     var parts = line.split('|').map(function (part) { return part.trim(); });
-    if (parts.length === 3 && STATES.indexOf(parts[1]) >= 0 && parts[0] && parts[2]) items.push({ day: parts[0], state: parts[1], text: parts[2] });
+    var state = parts.length === 3 ? (STATE_OF[parts[1]] || STATE_OF[parts[1].toLowerCase()]) : null;
+    if (state && parts[0] && parts[2]) items.push({ day: parts[0], state: state, text: parts[2] });
     else unknown.push(line);
   });
   return { items: items, unknown: unknown };
 }
+function countOf(items, state) { return items.filter(function (item) { return item.state === state; }).length; }
 function countLine(items) {
-  return '共 ' + items.length + ' 条：' + STATES.map(function (state) {
-    return state + ' ' + items.filter(function (item) { return item.state === state; }).length + ' 条';
+  if (EN) return items.length + ' items: ' + countOf(items, 'done') + ' done, ' + countOf(items, 'doing') + ' in progress, ' + countOf(items, 'todo') + ' to do.';
+  return '共 ' + items.length + ' 条：' + ['done', 'doing', 'todo'].map(function (state) {
+    return ST[state] + ' ' + countOf(items, state) + ' 条';
   }).join('，') + '。';
 }
+var GAP = EN ? ': ' : '　';
 function bullets(items, state) {
-  return items.filter(function (item) { return item.state === state; }).map(function (item) { return '· ' + item.day + '　' + item.text; });
+  return items.filter(function (item) { return item.state === state; }).map(function (item) { return '· ' + item.day + GAP + item.text; });
 }
 function organize(sample, workspaceName, now) {
   var parsed = parseRecord(sample.content), items = parsed.items;
-  if (!items.length) throw new Failure('《' + sample.name + '》里没有可整理的内容。换一份材料再试。');
+  if (!items.length) throw new Failure(Z('《' + sample.name + '》里没有可整理的内容。换一份材料再试。', '“' + sample.name + '” has nothing to tidy. Try another file.'));
   var stem = sample.name.replace(/\.[^.]*$/, '');
-  var doc = ['# ' + stem + ' · 整理', '', '来源材料：' + sample.name + '（演示样件）', '整理时间：' + stamp(now),
-             '整理方式：网页里的演示规则按「日期 | 状态 | 事项」逐行归类，没有使用模型。', '', '## 概览', countLine(items)];
-  ['待办', '进行中', '已完成'].forEach(function (state) {
+  var doc = EN
+    ? ['# ' + stem + ' · Tidied', '', 'Source: ' + sample.name + ' (demo sample)', 'Tidied at: ' + stamp(now),
+       'Method: demo rules in this page sort each line by “Day | Status | Item”. No model was used.', '', '## Overview', countLine(items)]
+    : ['# ' + stem + ' · 整理', '', '来源材料：' + sample.name + '（演示样件）', '整理时间：' + stamp(now),
+       '整理方式：网页里的演示规则按「日期 | 状态 | 事项」逐行归类，没有使用模型。', '', '## 概览', countLine(items)];
+  ['todo', 'doing', 'done'].forEach(function (state) {
     var rows = items.filter(function (item) { return item.state === state; });
-    doc.push('', '## ' + state + '（' + rows.length + '）');
-    if (rows.length) rows.forEach(function (row) { doc.push('- ' + row.day + '　' + row.text); }); else doc.push('- 无');
+    doc.push('', '## ' + ST[state] + Z('（' + rows.length + '）', ' (' + rows.length + ')'));
+    if (rows.length) rows.forEach(function (row) { doc.push('- ' + row.day + GAP + row.text); }); else doc.push(Z('- 无', '- None'));
   });
   if (parsed.unknown.length) {
-    doc.push('', '## 没认出来的行（' + parsed.unknown.length + '）');
+    doc.push('', Z('## 没认出来的行（' + parsed.unknown.length + '）', '## Unrecognised lines (' + parsed.unknown.length + ')'));
     parsed.unknown.forEach(function (line) { doc.push('- ' + line); });
   }
-  var todo = bullets(items, '待办'), answer = ['整理好了。' + countLine(items)];
-  if (todo.length) answer = answer.concat(['', '待办的是：'], todo);
-  answer.push('', '完整清单存成了文件，放在工作区「' + workspaceName + '」。');
+  var todo = bullets(items, 'todo'), answer = [Z('整理好了。', 'Tidied. ') + countLine(items)];
+  if (todo.length) answer = answer.concat(['', Z('待办的是：', 'To do:')], todo);
+  answer.push('', Z('完整清单存成了文件，放在工作区「' + workspaceName + '」。', 'The full list is saved as a file in the “' + workspaceName + '” workspace.'));
   return { answer: answer.join('\n'), doc: doc.join('\n') + '\n' };
 }
 function followUp(question, sample) {
   var items = parseRecord(sample.content).items, name = sample.name;
-  if (has(question, ['多少', '几条', '几项', '一共', '总共'])) return '上一轮整理的《' + name + '》' + countLine(items);
-  if (has(question, ['待办', '没完成', '未完成', '还没', '没办'])) {
-    var open = bullets(items, '待办').concat(bullets(items, '进行中'));
-    return ['《' + name + '》里还没办完的有 ' + open.length + ' 条：'].concat(open).join('\n');
+  if (has(question, ['多少', '几条', '几项', '一共', '总共', 'how many', 'total', 'count'])) return Z('上一轮整理的《' + name + '》', '“' + name + '” from the last round: ') + countLine(items);
+  if (has(question, ['待办', '没完成', '未完成', '还没', '没办', 'to do', 'todo', 'not done', 'unfinished', 'outstanding', 'pending'])) {
+    var open = bullets(items, 'todo').concat(bullets(items, 'doing'));
+    return [Z('《' + name + '》里还没办完的有 ' + open.length + ' 条：', '“' + name + '” still has ' + open.length + ' items not finished:')].concat(open).join('\n');
   }
-  if (has(question, ['已完成', '做完', '办完'])) {
-    var done = bullets(items, '已完成');
-    return ['《' + name + '》里已完成的有 ' + done.length + ' 条：'].concat(done).join('\n');
+  if (has(question, ['已完成', '做完', '办完', 'done', 'finished', 'completed'])) {
+    var done = bullets(items, 'done');
+    return [Z('《' + name + '》里已完成的有 ' + done.length + ' 条：', '“' + name + '” has ' + done.length + ' items done:')].concat(done).join('\n');
   }
-  return '这件事上一轮已经整理过《' + name + '》，' + countLine(items) + '演示版能接着回答：一共几条、哪些还没办完、哪些已完成。';
+  return Z('这件事上一轮已经整理过《' + name + '》，' + countLine(items) + '演示版能接着回答：一共几条、哪些还没办完、哪些已完成。',
+    'This task already tidied “' + name + '” last round. ' + countLine(items) + ' The demo can go on to answer: how many items there are, which are not finished, and which are done.');
 }
 function readDoc(name, content, question) {
   var sections = [], current = null;
@@ -668,17 +721,20 @@ function readDoc(name, content, question) {
   });
   if (!sections.length) {
     var lines = content.split('\n').filter(function (line) { return line.trim(); });
-    return '读了《' + name + '》。它没有分小节，共 ' + lines.length + ' 行。演示版只能报出文件的结构，不能就内容作判断。';
+    return Z('读了《' + name + '》。它没有分小节，共 ' + lines.length + ' 行。演示版只能报出文件的结构，不能就内容作判断。',
+      'Read “' + name + '”. It has no sections and ' + lines.length + ' lines. The demo can only report the structure of a file, not judge its content.');
   }
-  var answer = ['读了《' + name + '》。它有 ' + sections.length + ' 节：' + sections.map(function (s) { return s[0]; }).join('、') + '。'];
+  var answer = [Z('读了《' + name + '》。它有 ' + sections.length + ' 节：' + sections.map(function (s) { return s[0]; }).join('、') + '。',
+    'Read “' + name + '”. It has ' + sections.length + ' sections: ' + sections.map(function (s) { return s[0]; }).join(', ') + '.')];
+  var asked = question.toLowerCase();
   sections.forEach(function (s) {
-    var key = s[0].split('（')[0];
-    if (key && key !== '概览' && question.indexOf(key) >= 0 && s[1].length) {
-      answer.push('', '「' + s[0] + '」这一节：');
+    var key = s[0].split('（')[0].split(' (')[0];
+    if (key && key !== '概览' && key !== 'Overview' && asked.indexOf(key.toLowerCase()) >= 0 && s[1].length) {
+      answer.push('', Z('「' + s[0] + '」这一节：', '“' + s[0] + '”:'));
       s[1].forEach(function (row) { answer.push('· ' + row); });
     }
   });
-  answer.push('', '这是按文件里的小节原样报出来的，没有使用模型。');
+  answer.push('', Z('这是按文件里的小节原样报出来的，没有使用模型。', 'This is reported straight from the sections in the file. No model was used.'));
   return answer.join('\n');
 }
 function toolNeeded(question) {
@@ -691,48 +747,55 @@ function outputName(sample, workspaceID, roundID) {
   S.files.forEach(function (f) { if (f.workspaceID === workspaceID && f.roundID !== roundID) taken[f.name] = 1; });
   if (!taken[sample.output]) return sample.output;
   var cut = sample.output.lastIndexOf('.'), stem = sample.output.slice(0, cut), ext = sample.output.slice(cut + 1), n = 2;
-  while (taken[stem + '（' + n + '）.' + ext]) n += 1;
-  return stem + '（' + n + '）.' + ext;
+  function numbered() { return stem + Z('（' + n + '）.', ' (' + n + ').') + ext; }
+  while (taken[numbered()]) n += 1;
+  return numbered();
 }
 function jobRecord(jobID, title) {
   var job = findJob(jobID);
-  if (!job || !job.rounds.length) throw new Failure('「' + title + '」这件事已经不在了。换一件再试。');
-  var words = { confirm: '在等你点头', working: '还在进行', done: '办好了', failed: '没办成', cancelled: '已取消' };
-  var r = last(job);
-  var lines = ['看了「' + title + '」这件事的记录：共 ' + job.rounds.length + ' 轮，最近一轮 ' + clock(r.finishedAt || r.createdAt) + ' ' + words[r.status] + '。'];
+  if (!job || !job.rounds.length) throw new Failure(Z('「' + title + '」这件事已经不在了。换一件再试。', 'The task “' + title + '” is no longer here. Try another one.'));
+  var words = EN ? { confirm: 'is waiting for your OK', working: 'is still in progress', done: 'is done', failed: 'failed', cancelled: 'was cancelled' }
+    : { confirm: '在等你点头', working: '还在进行', done: '办好了', failed: '没办成', cancelled: '已取消' };
+  var r = last(job), at = clock(r.finishedAt || r.createdAt);
+  var lines = [Z('看了「' + title + '」这件事的记录：共 ' + job.rounds.length + ' 轮，最近一轮 ' + at + ' ' + words[r.status] + '。',
+    'Looked at the record of “' + title + '”: ' + job.rounds.length + ' round(s); the latest, at ' + at + ', ' + words[r.status] + '.')];
   var names = S.files.filter(function (f) { return f.jobID === jobID; }).sort(function (a, b) { return a.createdAt - b.createdAt; }).map(function (f) { return f.name; });
-  if (names.length) { lines.push('', '它留下的成果文件：'); names.forEach(function (n) { lines.push('· ' + n); }); }
-  else lines.push('', '它没有留下成果文件。');
-  lines.push('', '这是照着任务记录报出来的，没有使用模型。');
+  if (names.length) { lines.push('', Z('它留下的成果文件：', 'Files it produced:')); names.forEach(function (n) { lines.push('· ' + n); }); }
+  else lines.push('', Z('它没有留下成果文件。', 'It produced no file.'));
+  lines.push('', Z('这是照着任务记录报出来的，没有使用模型。', 'This is reported from the task record. No model was used.'));
   return lines.join('\n');
 }
 // 返回 {answer, tool, fileName, doc}；办不成就抛 Failure
 function composeAnswer(round, job, now) {
   var question = round.instruction;
-  if (question === '测试失败') throw new Failure('演示规则按约定触发了一次失败。可以改一改再试。');
+  if (question === '测试失败' || question.toLowerCase() === 'test failure') throw new Failure(Z('演示规则按约定触发了一次失败。可以改一改再试。', 'The demo rules triggered a failure on purpose. Edit and try again.'));
   if (round.sampleID) {
     var sample = SAMPLES[round.sampleID], made = organize(sample, wsName(job.workspaceID), now);
     return { answer: made.answer, fileName: outputName(sample, job.workspaceID, round.id), doc: made.doc };
   }
   if (round.articleID) {
-    var article = ARTICLES[round.articleID], lines = ['读过了。这条的要点：'];
+    var article = ARTICLES[round.articleID], lines = [Z('读过了。这条的要点：', 'Read it. Key points:')];
     article.points.forEach(function (point, index) { lines.push((index + 1) + '. ' + point); });
-    lines.push('', '这些要点摘自公开原文，出处列在下面。演示版没有接入公司模型和数据，所以这里只有摘录，没有分析判断。');
+    lines.push('', Z('这些要点摘自公开原文，出处列在下面。演示版没有接入公司模型和数据，所以这里只有摘录，没有分析判断。',
+      'These points are taken from the public original; sources are listed below. The demo is not connected to the company model or data, so this is an excerpt, not analysis.'));
     return { answer: lines.join('\n') };
   }
   var ref = round.ref;
   if (ref && LOCAL_KINDS[ref.kind]) {
-    return { answer: '收到' + LOCAL_KINDS[ref.kind] + '「' + ref.name + '」。演示版不会把手机里的照片和文件传出去，所以没有读它，这里也没有针对它内容的答复。' +
-      '接入公司测试环境后，材料会先传到你的工作区，再由 Sophon 处理。' };
+    return { answer: Z('收到' + LOCAL_KINDS[ref.kind] + '「' + ref.name + '」。演示版不会把手机里的照片和文件传出去，所以没有读它，这里也没有针对它内容的答复。' +
+      '接入公司测试环境后，材料会先传到你的工作区，再由 Sophon 处理。',
+      'Got the ' + LOCAL_KINDS[ref.kind] + ' “' + ref.name + '”. The demo does not send photos or files off your phone, so it was not read and there is no reply about its content. ' +
+      'Once connected to the company test environment, material is uploaded to your workspace first and then handled by Sophon.') };
   }
   if (ref && ref.kind === 'file') {
     var found = findFile(ref.id);
-    if (!found) throw new Failure('《' + ref.name + '》已经不在工作区里了。换一份材料再试。');
+    if (!found) throw new Failure(Z('《' + ref.name + '》已经不在工作区里了。换一份材料再试。', '“' + ref.name + '” is no longer in the workspace. Try another file.'));
     return { answer: readDoc(found.name, found.content, question) };
   }
   if (ref && ref.kind === 'job') return { answer: jobRecord(ref.id, ref.name) };
   var tool = toolNeeded(question);
-  if (tool) return { answer: '这件事要用「' + tool + '」。演示版没有接入公司数据工具，所以没有去查，也没有产生任何查询或费用。接入公司测试环境后，在这里直接问就行。', tool: tool };
+  if (tool) return { answer: Z('这件事要用「' + tool + '」。演示版没有接入公司数据工具，所以没有去查，也没有产生任何查询或费用。接入公司测试环境后，在这里直接问就行。',
+    'This needs “' + tool + '”. The demo is not connected to company data tools, so nothing was looked up and no query or cost was incurred. Once connected to the company test environment, just ask here.'), tool: tool };
   var earlier = null;
   for (var i = job.rounds.length - 1; i >= 0; i--) {
     var r = job.rounds[i];
@@ -741,10 +804,11 @@ function composeAnswer(round, job, now) {
   if (earlier && earlier.sampleID) return { answer: followUp(question, SAMPLES[earlier.sampleID]) };
   if (earlier && earlier.articleID) {
     var a = ARTICLES[earlier.articleID];
-    if (has(question, ['来源', '出处', '原文'])) {
-      return { answer: ['《' + a.title + '》的出处：'].concat(a.sources.map(function (s) { return '· ' + s.publisher + '　' + s.title; })).join('\n') };
+    if (has(question, ['来源', '出处', '原文', 'source', 'original'])) {
+      return { answer: [Z('《' + a.title + '》的出处：', 'Sources for “' + a.title + '”:')].concat(a.sources.map(function (s) { return '· ' + s.publisher + GAP + s.title; })).join('\n') };
     }
-    return { answer: '这件事读的是《' + a.title + '》。演示版只带了这条资讯的要点和出处，更深的追问要等接入公司模型。' };
+    return { answer: Z('这件事读的是《' + a.title + '》。演示版只带了这条资讯的要点和出处，更深的追问要等接入公司模型。',
+      'This task read “' + a.title + '”. The demo only carries the key points and sources of this item; deeper follow-ups need the company model.') };
   }
   return { answer: DEFAULT_ANSWER };
 }
@@ -815,7 +879,7 @@ function settle() {
 var app = byId('app'), shell = byId('shell'), login = byId('login'), pager = byId('pager'), layersEl = byId('layers');
 var ta = byId('compose-text');
 var ui = { page: 1, target: null, wsTab: 'files', sources: {}, layers: [], composing: false, warn: '', nums: null, rowWas: null, rowNow: null, settled: [] };
-var PAGES = [['workspace', '工作区', 'folder'], ['desk', '任务', 'tray'], ['news', '资讯', 'news']];
+var PAGES = [['workspace', T('工作区'), 'folder'], ['desk', T('任务'), 'tray'], ['news', T('资讯'), 'news']];
 
 function applyTheme() {
   if (S.appearance === 'light' || S.appearance === 'dark') document.documentElement.setAttribute('data-theme', S.appearance);
@@ -843,31 +907,31 @@ function fit() {
 function chip(iconName, name, tag, removeKey) {
   return '<span class="chip' + (removeKey ? ' rm' : '') + '">' + icon(iconName, 15) + '<span class="nm">' + esc(name) + '</span>' +
     (tag ? '<span class="tag">' + esc(tag) + '</span>' : '') +
-    (removeKey ? '<button class="x" data-act="rm-mat" data-key="' + esc(removeKey) + '" aria-label="移除材料">' + icon('x', 12, 2.4) + '</button>' : '') + '</span>';
+    (removeKey ? '<button class="x" data-act="rm-mat" data-key="' + esc(removeKey) + T('" aria-label="移除材料">') + icon('x', 12, 2.4) + '</button>' : '') + '</span>';
 }
 function refIcon(kind) { return kind === 'file' ? 'doc' : kind === 'job' ? 'tray' : kind === 'doc' ? 'page' : 'photo'; }
-function refTag(kind) { return kind === 'file' ? '工作区文件' : kind === 'job' ? '任务' : kind === 'doc' ? '手机文件' : '手机照片'; }
+function refTag(kind) { return kind === 'file' ? T('工作区文件') : kind === 'job' ? Z('任务', 'Task') : kind === 'doc' ? T('手机文件') : T('手机照片'); }
 function draftChip(key) {
   var d = draftOf(key);
-  if (d.sampleID && SAMPLES[d.sampleID]) return chip('doc', SAMPLES[d.sampleID].name, '演示样件', key);
-  if (d.articleID && ARTICLES[d.articleID]) return chip('news', ARTICLES[d.articleID].title, '资讯', key);
+  if (d.sampleID && SAMPLES[d.sampleID]) return chip('doc', SAMPLES[d.sampleID].name, T('演示样件'), key);
+  if (d.articleID && ARTICLES[d.articleID]) return chip('news', ARTICLES[d.articleID].title, T('资讯'), key);
   if (d.attachment) return chip(refIcon(d.attachment.kind), d.attachment.name, refTag(d.attachment.kind), key);
   return '';
 }
 function jobRow(job) {
   var r = last(job), status = statusOf(job), detail = '';
-  if (status === 'confirm') detail = '要写文件，等你点头';
-  else if (status === 'working') detail = '进行中，可以先去忙别的';
-  else if (status === 'failed') detail = r.error || '没办成';
-  else if (status === 'cancelled') detail = '你没有允许，没有办';
-  else if (r.fileID && findFile(r.fileID)) detail = '成果：' + findFile(r.fileID).name;
-  else if (r.tool) detail = '未接入「' + r.tool + '」，没有去查';
+  if (status === 'confirm') detail = T('要写文件，等你点头');
+  else if (status === 'working') detail = T('进行中，可以先去忙别的');
+  else if (status === 'failed') detail = r.error || T('没办成');
+  else if (status === 'cancelled') detail = T('你没有允许，没有办');
+  else if (r.fileID && findFile(r.fileID)) detail = T('成果：') + findFile(r.fileID).name;
+  else if (r.tool) detail = T('未接入「') + r.tool + T('」，没有去查');
   else detail = (r.answer || '').replace(/\n/g, ' ');
   var moved = ui.rowWas && ui.rowNow && ui.rowWas[job.id] !== ui.rowNow[job.id];
   return '<button class="row press' + (moved ? ' fx-new' : '') + '" data-act="job" data-id="' + esc(job.id) + '"><span class="ic">' + glyph(status) + '</span><span class="tx">' +
     '<span class="t">' + esc(job.title) + '</span><span class="d' + (status === 'failed' ? ' bad' : '') + '">' + esc(detail) + '</span>' +
-    '<span class="m mono">' + esc(wsName(job.workspaceID)) + ' · ' + short(job.updatedAt) + (job.rounds.length > 1 ? ' · ' + job.rounds.length + ' 轮' : '') + '</span></span>' +
-    (isFresh(job) ? '<span class="dot" aria-label="还没看"></span>' : '<span class="end chev">' + icon('right', 14, 2.2) + '</span>') + '</button>';
+    '<span class="m mono">' + esc(wsName(job.workspaceID)) + ' · ' + short(job.updatedAt) + (job.rounds.length > 1 ? ' · ' + job.rounds.length + T(' 轮') : '') + '</span></span>' +
+    (isFresh(job) ? T('<span class="dot" aria-label="还没看"></span>') : '<span class="end chev">' + icon('right', 14, 2.2) + '</span>') + '</button>';
 }
 function rows(list, make) {
   return list.map(function (item, index) { return (index ? '<div class="hair"></div>' : '') + make(item); }).join('');
@@ -888,25 +952,25 @@ function renderDesk() {
   }
   ui.nums = counts; ui.rowWas = ui.rowNow; ui.rowNow = {};
   S.jobs.forEach(function (j) { ui.rowNow[j.id] = statusOf(j) + (isFresh(j) ? '*' : ''); });
-  var html = '<div class="board"><div class="top"><span class="mono">' + today() + '</span><span class="live"><i></i>演示环境 · 本机样件</span></div>' +
-    '<div class="nums">' + num(0, '等你点头') + num(1, '进行中') + num(2, '待查看') + '</div></div>' +
-    '<button class="find card press" data-act="search" id="search-open">' + icon('search', 17) + '搜任务和文件</button>';
+  var html = '<div class="board"><div class="top"><span class="mono">' + today() + T('</span><span class="live"><i></i>演示环境 · 本机样件</span></div>') +
+    '<div class="nums">' + num(0, Z('等你点头', 'Needs OK')) + num(1, T('进行中')) + num(2, T('待查看')) + '</div></div>' +
+    '<button class="find card press" data-act="search" id="search-open">' + icon('search', 17) + T('搜任务和文件</button>');
   if (!S.jobs.length) {
-    html += '<div class="empty" style="margin-top:26px"><h2>桌上还没有事</h2><p>说一件事，Sophon 去办，你可以先忙别的。办好了会出现在「待查看」。</p>' +
+    html += T('<div class="empty" style="margin-top:26px"><h2>桌上还没有事</h2><p>说一件事，Sophon 去办，你可以先忙别的。办好了会出现在「待查看」。</p>') +
       '<div class="card" style="margin-top:18px">' +
-      '<button class="row mid press" data-act="starter" data-which="a"><span class="ic">' + icon('doc', 21) + '</span><span class="tx"><span class="t">整理一份工作记录</span><span class="d">附上演示样件，办好后生成一份文件</span></span><span class="end chev">' + icon('right', 14, 2.2) + '</span></button>' +
+      '<button class="row mid press" data-act="starter" data-which="a"><span class="ic">' + icon('doc', 21) + T('</span><span class="tx"><span class="t">整理一份工作记录</span><span class="d">附上演示样件，办好后生成一份文件</span></span><span class="end chev">') + icon('right', 14, 2.2) + '</span></button>' +
       '<div class="hair" style="margin-left:52px"></div>' +
-      '<button class="row mid press" data-act="starter" data-which="b"><span class="ic">' + icon('building', 21) + '</span><span class="tx"><span class="t">问一件要查公司数据的事</span><span class="d">演示版没接数据工具，会如实告诉你</span></span><span class="end chev">' + icon('right', 14, 2.2) + '</span></button>' +
+      '<button class="row mid press" data-act="starter" data-which="b"><span class="ic">' + icon('building', 21) + T('</span><span class="tx"><span class="t">问一件要查公司数据的事</span><span class="d">演示版没接数据工具，会如实告诉你</span></span><span class="end chev">') + icon('right', 14, 2.2) + '</span></button>' +
       '</div></div>';
   } else {
-    html += section('等你点头', confirming) + section('进行中', working) + section('待查看', freshOnes) + section('更早的', earlier.slice(0, 6));
-    if (earlier.length > 6) html += '<button class="more" data-act="search">全部 ' + S.jobs.length + ' 件</button>';
+    html += section(T('等你点头'), confirming) + section(T('进行中'), working) + section(T('待查看'), freshOnes) + section(T('更早的'), earlier.slice(0, 6));
+    if (earlier.length > 6) html += '<button class="more" data-act="search">' + T('全部 {n} 件').replace('{n}', S.jobs.length) + '</button>';
   }
   byId('desk-body').innerHTML = html;
   ui.rowWas = null;
 }
 function workspaceSelect(current, act) {
-  return '<select data-change="' + act + '" aria-label="工作区">' + CAT.workspaces.map(function (w) {
+  return '<select data-change="' + act + T('" aria-label="工作区">') + CAT.workspaces.map(function (w) {
     return '<option value="' + esc(w.id) + '"' + (w.id === current ? ' selected' : '') + '>' + esc(w.name) + '</option>';
   }).join('') + '</select>';
 }
@@ -928,38 +992,38 @@ function grow(el, base) { el.style.height = base + 'px'; el.style.height = Math.
 function renderWorkspace() {
   var files = S.files.filter(function (f) { return f.workspaceID === S.workspaceID; });
   var jobs = S.jobs.filter(function (j) { return j.workspaceID === S.workspaceID; });
-  var html = '<h1 class="large" style="margin-top:6px">工作区</h1><p class="sub">成果文件按工作区存放。新任务默认记在选中的工作区。</p><div class="wsgrid">' +
+  var html = T('<h1 class="large" style="margin-top:6px">工作区</h1><p class="sub">成果文件按工作区存放。新任务默认记在选中的工作区。</p><div class="wsgrid">') +
     CAT.workspaces.map(function (w) {
       var on = w.id === S.workspaceID;
       var nf = S.files.filter(function (f) { return f.workspaceID === w.id; }).length, nj = S.jobs.filter(function (j) { return j.workspaceID === w.id; }).length;
       return '<button class="ws' + (on ? ' on' : '') + '" data-act="ws" data-id="' + esc(w.id) + '" id="ws-' + esc(w.id) + '">' +
         '<svg class="f" width="20" height="20" viewBox="0 0 24 24" fill="' + (on ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">' + P.folder + '</svg>' +
         (on ? '<span class="ck" style="margin:0;min-height:0;opacity:1">' + icon('check', 15, 2.4) + '</span>' : '') +
-        '<b>' + esc(w.name) + '</b><span>' + esc(w.note) + '</span><small class="mono">' + nf + ' 份文件 · ' + nj + ' 件事</small></button>';
+        '<b>' + esc(w.name) + '</b><span>' + esc(w.note) + '</span><small class="mono">' + (EN ? nf + (nf === 1 ? ' file · ' : ' files · ') + nj + (nj === 1 ? ' task' : ' tasks') : nf + ' 份文件 · ' + nj + ' 件事') + '</small></button>';
     }).join('') + '</div>' +
-    '<div class="seg"><button data-act="wstab" data-tab="files"' + (ui.wsTab === 'files' ? ' class="on"' : '') + '>文件 ' + files.length + '</button>' +
-    '<button data-act="wstab" data-tab="jobs"' + (ui.wsTab === 'jobs' ? ' class="on"' : '') + '>任务 ' + jobs.length + '</button></div>';
+    '<div class="seg"><button data-act="wstab" data-tab="files"' + (ui.wsTab === 'files' ? ' class="on"' : '') + T('>文件 ') + files.length + '</button>' +
+    '<button data-act="wstab" data-tab="jobs"' + (ui.wsTab === 'jobs' ? ' class="on"' : '') + T('>任务 ') + jobs.length + '</button></div>';
   if (ui.wsTab === 'files') {
     html += files.length ? '<div class="card">' + rows(files, function (f) { return fileRow(f, true); }) + '</div>'
-      : '<div class="card blank"><b>这个工作区还没有文件</b><span>带材料的任务办好后，成果会存到这里。</span></div>';
+      : T('<div class="card blank"><b>这个工作区还没有文件</b><span>带材料的任务办好后，成果会存到这里。</span></div>');
   } else {
     html += jobs.length ? '<div class="card">' + rows(jobs, jobRow) + '</div>'
-      : '<div class="card blank"><b>这个工作区还没有任务</b><span>到「任务」页发起一件，存放处选这个工作区。</span></div>';
+      : T('<div class="card blank"><b>这个工作区还没有任务</b><span>到「任务」页发起一件，存放处选这个工作区。</span></div>');
   }
   byId('ws-body').innerHTML = html;
 }
 function fileRow(file, link) {
   var job = findJob(file.jobID);
   return '<button class="row mid press" data-act="file" data-id="' + esc(file.id) + '" data-link="' + (link ? 1 : 0) + '"><span class="ic">' + icon('doc', 21) + '</span><span class="tx">' +
-    '<span class="t">' + esc(file.name) + '</span><span class="m mono">' + sizeText(file.size) + ' · ' + short(file.createdAt) + ' · 出自「' + esc(job ? job.title : '一个任务') + '」</span></span>' +
+    '<span class="t">' + esc(file.name) + '</span><span class="m mono">' + sizeText(file.size) + ' · ' + short(file.createdAt) + T(' · 出自「') + esc(job ? job.title : T('一个任务')) + T('」</span></span>') +
     '<span class="end chev">' + icon('right', 14, 2.2) + '</span></button>';
 }
 function renderNews() {
-  byId('news-body').innerHTML = '<h1 class="large" style="margin-top:6px">资讯</h1><div class="newsub"><span class="tag">演示样件</span>' + CAT.articles.length + ' 条公开资料，不是实时推送</div>' +
+  byId('news-body').innerHTML = T('<h1 class="large" style="margin-top:6px">资讯</h1><div class="newsub"><span class="tag">演示样件</span>') + CAT.articles.length + T(' 条公开资料，不是实时推送</div>') +
     CAT.articles.map(function (a) {
       return '<button class="art card press" data-act="article" data-id="' + esc(a.id) + '" id="article-' + esc(a.id) + '"><span class="k"><b>' + esc(a.kind) + '</b><span class="mono">' +
         esc(a.publisher) + ' · ' + esc(a.published) + '</span></span><h3>' + esc(a.title) + '</h3><p>' + esc(a.dek) + '</p></button>';
-    }).join('') + '<p class="foot">公司的新闻源和行情还没有接入。这里的内容是公开原文的中文摘录，供演示「读完接着问」这条路。</p>';
+    }).join('') + T('<p class="foot">公司的新闻源和行情还没有接入。这里的内容是公开原文的中文摘录，供演示「读完接着问」这条路。</p>');
 }
 function renderTabs() {
   byId('tabs').innerHTML = PAGES.map(function (p, index) {
@@ -969,12 +1033,13 @@ function renderTabs() {
   }).join('');
 }
 function renderLogin() {
-  login.innerHTML = '<canvas class="orb big" aria-hidden="true"></canvas><div class="in"><span class="mark"></span><h1>Sophon Agent</h1><div class="tags"><span class="kst">Key S Tech</span><span class="tag">网页体验版</span></div>' +
-    '<p class="line">把事交给 Sophon，<br>办好了回来看。</p><div class="gap"></div>' +
-    '<div class="who"><span class="ava">' + esc(CAT.identity.name.charAt(0)) + '</span><span><b>' + esc(CAT.identity.name) + '</b><small class="mono">' + esc(CAT.identity.staffID) + ' · ' + esc(CAT.identity.department) + '</small></span><span class="tag">演示身份</span></div>' +
-    '<p class="note">不需要密码。内容都在这个网页里，不连公司服务器。</p>' +
-    '<button class="enter" data-act="sign-in" id="sign-in">进入</button><div class="rule"></div>' +
-    '<div class="corp">' + icon('lock', 17) + '<span>公司账号登录</span><span>待公司提供测试环境</span></div><div class="ver mono">' + VERSION + '</div></div>';
+  login.innerHTML = T('<canvas class="orb big" aria-hidden="true"></canvas><div class="in"><span class="mark"></span><h1>Sophon Agent</h1><div class="tags"><span class="kst">Key S Tech</span><span class="tag">网页体验版</span></div>') +
+    T('<p class="line">把事交给 Sophon，<br>办好了回来看。</p><div class="gap"></div>') +
+    '<div class="who"><span class="ava">' + esc(CAT.identity.name.charAt(0)) + '</span><span><b>' + esc(CAT.identity.name) + '</b><small class="mono">' + esc(CAT.identity.staffID) + ' · ' + esc(CAT.identity.department) + T('</small></span><span class="tag">演示身份</span></div>') +
+    T('<p class="note">不需要密码。内容都在这个网页里，不连公司服务器。</p>') +
+    T('<button class="enter" data-act="sign-in" id="sign-in">进入</button><div class="rule"></div>') +
+    '<div class="corp">' + icon('lock', 17) + T('<span>公司账号登录</span><span>待公司提供测试环境</span></div><div class="ver mono">') + VERSION + '</div>' +
+    '<button class="lang" data-act="' + (EN ? 'lang-zh' : 'lang-en') + '" id="lang-toggle">' + icon('globe', 15, 1.6) + (EN ? '中文' : 'English') + '</button></div>';
 }
 
 // ---------- 推进去的页面 ----------
@@ -990,52 +1055,52 @@ function track(status) {
     var fill = (done && !(index === 0 && status === 'confirm')) || (index === 2 && status === 'failed');
     return '<span class="nd' + cls + (fill ? ' fill' : '') + '"><i></i>' + label + '</span>';
   }
-  return '<div class="track" aria-label="进度：' + statusWord(status) + '">' + node('发起', 0) + '<span class="ln' + (reached >= 1 ? ' on' : '') + '"></span>' +
-    node(status === 'cancelled' ? '已取消' : '进行', 1) + '<span class="ln' + (reached >= 2 ? ' on' : '') + '"></span>' + node(status === 'failed' ? '没办成' : '完成', 2) + '</div>';
+  return '<div class="track" aria-label="' + Z('进度：', 'Progress: ') + statusWord(status) + '">' + node(T('发起'), 0) + '<span class="ln' + (reached >= 1 ? ' on' : '') + '"></span>' +
+    node(status === 'cancelled' ? T('已取消') : T('进行'), 1) + '<span class="ln' + (reached >= 2 ? ' on' : '') + '"></span>' + node(status === 'failed' ? T('没办成') : T('完成'), 2) + '</div>';
 }
 function sourceRows(sources) {
   return sources.map(function (s, index) {
     return (index ? '<div class="hair"></div>' : '') + '<div class="src"><small class="mono">' + esc(s.publisher) + '</small><p class="sel">' + esc(s.title) + '</p>' +
-      '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + icon('ext', 14, 2) + '在浏览器打开原文</a></div>';
+      '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + icon('ext', 14, 2) + T('在浏览器打开原文</a></div>');
   }).join('');
 }
 function roundHTML(job, round, index) {
   var sample = SAMPLES[round.sampleID], article = ARTICLES[round.articleID], ref = round.ref;
   var showText = index > 0 || round.instruction !== job.title;
-  var html = '<div class="round"><div class="rh">第 ' + (index + 1) + ' 轮<span class="mono">你 · ' + short(round.createdAt) + '</span></div>';
+  var html = '<div class="round"><div class="rh">' + T('第 {n} 轮').replace('{n}', index + 1) + T('<span class="mono">你 · ') + short(round.createdAt) + '</span></div>';
   if (showText || sample || article || ref) {
     html += '<div class="ask">' + (showText ? '<p class="sel">' + esc(round.instruction) + '</p>' : '') +
-      (sample ? chip('doc', sample.name, '演示样件') : '') + (article ? chip('news', article.title, '资讯') : '') +
+      (sample ? chip('doc', sample.name, T('演示样件')) : '') + (article ? chip('news', article.title, T('资讯')) : '') +
       (ref ? chip(refIcon(ref.kind), ref.name, refTag(ref.kind)) : '') + '</div>';
   }
   html += '<div class="who' + (round.status === 'failed' ? ' bad' : '') + '">' + glyph(round.status, 18) + 'Sophon · ' + statusWord(round.status) +
     (round.finishedAt ? '<span class="mono">' + short(round.finishedAt) + '</span>' : '') + '</div><div class="res">';
   if (round.status === 'confirm') {
-    html += '<div class="confirm"><h3>Sophon 打算做这两件事：</h3>' +
-      '<div class="pl"><i>读取</i><div><b>' + esc(sample.name) + '</b><span>演示样件</span></div></div>' +
-      '<div class="pl"><i>新建</i><div><b>' + esc(outputName(sample, job.workspaceID, round.id)) + '</b><span>存到「' + esc(wsName(job.workspaceID)) + '」</span></div></div>' +
-      '<p class="nt">不会改动别的文件。不允许的话，这一轮就不办。</p><div class="perf"></div>' +
-      '<div class="btns"><button class="outline" data-act="deny" data-rid="' + esc(round.id) + '">不允许</button>' +
-      '<button class="solid" data-act="allow" data-rid="' + esc(round.id) + '">允许并开始</button></div></div>';
+    html += T('<div class="confirm"><h3>Sophon 打算做这两件事：</h3>') +
+      T('<div class="pl"><i>读取</i><div><b>') + esc(sample.name) + T('</b><span>演示样件</span></div></div>') +
+      T('<div class="pl"><i>新建</i><div><b>') + esc(outputName(sample, job.workspaceID, round.id)) + T('</b><span>存到「') + esc(wsName(job.workspaceID)) + T('」</span></div></div>') +
+      T('<p class="nt">不会改动别的文件。不允许的话，这一轮就不办。</p><div class="perf"></div>') +
+      '<div class="btns"><button class="outline" data-act="deny" data-rid="' + esc(round.id) + T('">不允许</button>') +
+      '<button class="solid" data-act="allow" data-rid="' + esc(round.id) + T('">允许并开始</button></div></div>');
   } else if (round.status === 'working') {
-    html += '<div class="busy"><canvas class="orb" aria-hidden="true"></canvas><p class="wait">正在办。办好后结果会出现在这里，不用守着。</p></div>';
+    html += T('<div class="busy"><canvas class="orb" aria-hidden="true"></canvas><p class="wait">正在办。办好后结果会出现在这里，不用守着。</p></div>');
   } else if (round.status === 'done') {
-    if (round.tool) html += '<div class="una card">' + icon('link', 19) + '<div><b>' + esc(round.tool) + '</b><span class="tag">未接入</span><span>没有发起查询，没有产生费用。</span></div></div>';
+    if (round.tool) html += '<div class="una card">' + icon('link', 19) + '<div><b>' + esc(round.tool) + T('</b><span class="tag">未接入</span><span>没有发起查询，没有产生费用。</span></div></div>');
     html += '<div class="ans sel" id="answer-' + esc(round.id) + '">' + esc(round.answer) + '</div>';
-    if (article) html += '<span class="tag">演示答复 · 摘自预置的公开资料</span>';
-    if (ref) html += '<span class="tag">' + (ref.id ? '演示答复 · 按记录原样报出，没有使用模型' : '演示答复 · 没有读手机里的材料') + '</span>';
+    if (article) html += T('<span class="tag">演示答复 · 摘自预置的公开资料</span>');
+    if (ref) html += '<span class="tag">' + (ref.id ? T('演示答复 · 按记录原样报出，没有使用模型') : T('演示答复 · 没有读手机里的材料')) + '</span>';
     var file = round.fileID && findFile(round.fileID);
     if (file) html += '<button class="fcard card press" data-act="file" data-id="' + esc(file.id) + '" data-link="0"><span class="fi">' + icon('doc', 22) + '</span><span class="tx"><b>' + esc(file.name) +
-      '</b><span class="mono">' + esc(wsName(file.workspaceID)) + ' · ' + sizeText(file.size) + '</span></span><span class="op">打开</span><span class="chev">' + icon('right', 14, 2.2) + '</span></button>';
+      '</b><span class="mono">' + esc(wsName(file.workspaceID)) + ' · ' + sizeText(file.size) + T('</span></span><span class="op">打开</span><span class="chev">') + icon('right', 14, 2.2) + '</span></button>';
     if (article) {
       var open = !!ui.sources[round.id];
-      html += '<div class="srcs card"><button class="tg" data-act="sources" data-rid="' + esc(round.id) + '">出处<span class="mono">' + article.sources.length + '</span>' +
+      html += '<div class="srcs card"><button class="tg" data-act="sources" data-rid="' + esc(round.id) + T('">出处<span class="mono">') + article.sources.length + '</span>' +
         icon(open ? 'upc' : 'down', 14, 2.2) + '</button>' + (open ? '<div class="hair"></div>' + sourceRows(article.sources) : '') + '</div>';
     }
   } else if (round.status === 'failed') {
-    html += '<p class="sel">' + esc(round.error || '这一轮没办成。') + '</p><button class="txtbtn" data-act="retry" data-rid="' + esc(round.id) + '">改一改再试</button>';
+    html += '<p class="sel">' + esc(round.error || T('这一轮没办成。')) + '</p><button class="txtbtn" data-act="retry" data-rid="' + esc(round.id) + T('">改一改再试</button>');
   } else {
-    html += '<p class="wait">没有读材料，也没有生成文件。</p><button class="txtbtn" data-act="retry" data-rid="' + esc(round.id) + '">再办一次</button>';
+    html += T('<p class="wait">没有读材料，也没有生成文件。</p><button class="txtbtn" data-act="retry" data-rid="') + esc(round.id) + T('">再办一次</button>');
   }
   return html + '</div></div>';
 }
@@ -1049,23 +1114,23 @@ function infoPage(lead, groups, tag) {
 var VIEWS = {
   job: function (route) {
     var job = findJob(route.id);
-    if (!job) return { title: '任务', body: '<div class="blank"><b>找不到这件事</b><span>它可能已经被清掉了。回到任务页看看。</span></div>' };
-    var status = statusOf(job), say = { confirm: '这件事要写文件，在等你点头。', working: '正在办。可以先去忙别的，办好了在任务页的「待查看」里。',
-      done: '办好了。可以在下面接着说。', failed: '这一轮没办成。原因在下面，可以改一改再试。', cancelled: '你没有允许，这一轮没有办，也没有生成文件。' }[status] || '';
-    var body = '<div class="slip card"><div class="hd">' + icon('folder', 14) + '<span>' + esc(wsName(job.workspaceID)) + '</span><span class="mono">' + short(job.createdAt) + ' 发起</span></div>' +
+    if (!job) return { title: Z('任务', 'Task'), body: T('<div class="blank"><b>找不到这件事</b><span>它可能已经被清掉了。回到任务页看看。</span></div>') };
+    var status = statusOf(job), say = { confirm: T('这件事要写文件，在等你点头。'), working: T('正在办。可以先去忙别的，办好了在任务页的「待查看」里。'),
+      done: T('办好了。可以在下面接着说。'), failed: T('这一轮没办成。原因在下面，可以改一改再试。'), cancelled: T('你没有允许，这一轮没有办，也没有生成文件。') }[status] || '';
+    var body = '<div class="slip card"><div class="hd">' + icon('folder', 14) + '<span>' + esc(wsName(job.workspaceID)) + '</span><span class="mono">' + T('{t} 发起').replace('{t}', short(job.createdAt)) + '</span></div>' +
       '<h2 class="sel">' + esc(job.title) + '</h2><div class="perf"></div>' + track(status) + '<p class="say' + (status === 'failed' ? ' bad' : '') + '" id="job-sentence">' + say + '</p></div>' +
       job.rounds.map(function (round, index) { return roundHTML(job, round, index); }).join('');
-    var foot = '<div class="inner"><div class="fu-mat" style="margin-bottom:8px" hidden></div><div class="bar small"><button class="plus press" data-act="plus" data-key="' + esc(job.id) + '" aria-label="添加材料"><i>' + icon('plus', 18, 2.2) + '</i></button>' +
-      '<textarea class="fu-text" rows="1" aria-label="接着说" enterkeyhint="enter"></textarea>' +
-      '<button class="send" data-act="send-follow" aria-label="发送"><i>' + icon('up', 19, 2.6) + '</i></button></div></div>';
-    return { title: '任务', body: body, foot: foot };
+    var foot = '<div class="inner"><div class="fu-mat" style="margin-bottom:8px" hidden></div><div class="bar small"><button class="plus press" data-act="plus" data-key="' + esc(job.id) + T('" aria-label="添加材料"><i>') + icon('plus', 18, 2.2) + '</i></button>' +
+      T('<textarea class="fu-text" rows="1" aria-label="接着说" enterkeyhint="enter"></textarea>') +
+      T('<button class="send" data-act="send-follow" aria-label="发送"><i>') + icon('up', 19, 2.6) + '</i></button></div></div>';
+    return { title: Z('任务', 'Task'), body: body, foot: foot };
   },
   file: function (route) {
     var file = findFile(route.id);
-    if (!file) return { title: '文件', body: '<div class="blank"><b>这份文件没打开</b><span>它已经不在工作区里了。</span></div>' };
+    if (!file) return { title: Z('文件', 'File'), body: T('<div class="blank"><b>这份文件没打开</b><span>它已经不在工作区里了。</span></div>') };
     var job = findJob(file.jobID);
     var body = '<div class="fname sel" id="file-name">' + esc(file.name) + '</div><div class="fmeta mono">' + esc(wsName(file.workspaceID)) + ' · ' + sizeText(file.size) + ' · ' + short(file.createdAt) + '</div>' +
-      (route.link && job ? '<button class="forigin" data-act="job" data-id="' + esc(job.id) + '"><span>出自任务「' + esc(job.title) + '」</span>' + icon('right', 12, 2.6) + '</button>' : '') +
+      (route.link && job ? '<button class="forigin" data-act="job" data-id="' + esc(job.id) + T('"><span>出自任务「') + esc(job.title) + T('」</span>') + icon('right', 12, 2.6) + '</button>' : '') +
       '<div class="fbody card sel" id="file-content">' + file.content.split('\n').map(function (raw) {
         if (raw.indexOf('# ') === 0) return '<div class="h1">' + esc(raw.slice(2)) + '</div>';
         if (raw.indexOf('## ') === 0) return '<div class="h2">' + esc(raw.slice(3)) + '</div>';
@@ -1073,19 +1138,19 @@ var VIEWS = {
         if (!raw) return '<div class="sp"></div>';
         return '<div class="p">' + esc(raw) + '</div>';
       }).join('') + '</div>';
-    return { title: '文件', body: body };
+    return { title: Z('文件', 'File'), body: body };
   },
   article: function (route) {
     var a = ARTICLES[route.id];
-    if (!a) return { title: '资讯', body: '<div class="blank"><b>找不到这条资讯</b></div>' };
+    if (!a) return { title: T('资讯'), body: T('<div class="blank"><b>找不到这条资讯</b></div>') };
     var body = '<div class="akind"><b>' + esc(a.kind) + '</b><span class="mono">' + esc(a.publisher) + ' · ' + esc(a.published) + '</span></div>' +
       '<h2 class="atitle sel">' + esc(a.title) + '</h2><p class="adek sel">' + esc(a.dek) + '</p>' +
       '<div class="figs card">' + a.figures.map(function (f) { return '<div><span>' + esc(f.label) + '</span><b class="mono">' + esc(f.value) + '</b></div>'; }).join('') + '</div>' +
       a.body.map(function (p) { return '<p class="apara sel">' + esc(p) + '</p>'; }).join('') +
-      '<div class="sec" style="margin-top:30px">出处<span class="n mono">' + a.sources.length + '</span></div><div class="card" style="padding:0 14px;border-radius:12px">' + sourceRows(a.sources) + '</div>' +
-      '<p class="hint" style="margin-top:12px">演示样件。内容是公开原文的中文摘录，检索于 ' + esc(a.retrieved) + '，以原文为准。</p>';
-    var foot = '<div class="inner"><button class="solid" data-act="bring" data-id="' + esc(a.id) + '" id="bring-article">' + icon('pencil', 18, 1.9) + '就这条接着问</button></div>';
-    return { title: '资讯', body: body, foot: foot, footClass: 'line' };
+      T('<div class="sec" style="margin-top:30px">出处<span class="n mono">') + a.sources.length + '</span></div><div class="card" style="padding:0 14px;border-radius:12px">' + sourceRows(a.sources) + '</div>' +
+      T('<p class="hint" style="margin-top:12px">演示样件。内容是公开原文的中文摘录，检索于 ') + esc(a.retrieved) + T('，以原文为准。</p>');
+    var foot = '<div class="inner"><button class="solid" data-act="bring" data-id="' + esc(a.id) + '" id="bring-article">' + icon('pencil', 18, 1.9) + T('就这条接着问</button></div>');
+    return { title: T('资讯'), body: body, foot: foot, footClass: 'line' };
   },
   search: function (route) {
     var word = (route.q || '').trim().toLowerCase();
@@ -1095,73 +1160,75 @@ var VIEWS = {
     });
     var files = !word ? [] : S.files.filter(function (f) { return hit(f.name); });
     var body = '';
-    if (!jobs.length && !files.length) body = '<p class="lead" style="padding-top:20px">' + (word ? '没有找到「' + esc(route.q.trim()) + '」。' : '还没有任务。') + '</p>';
-    if (jobs.length) body += '<div class="sec" style="margin-top:6px">' + (word ? '任务' : '全部任务') + '<span class="n mono">' + jobs.length + '</span></div><div class="card">' + rows(jobs, jobRow) + '</div>';
-    if (files.length) body += '<div class="sec" style="margin-top:24px">文件<span class="n mono">' + files.length + '</span></div><div class="card">' + rows(files, function (f) { return fileRow(f, true); }) + '</div>';
-    return { title: '搜索', body: body, search: true };
+    if (!jobs.length && !files.length) body = '<p class="lead" style="padding-top:20px">' + (word ? T('没有找到「') + esc(route.q.trim()) + T('」。') : T('还没有任务。')) + '</p>';
+    if (jobs.length) body += '<div class="sec" style="margin-top:6px">' + (word ? T('任务') : T('全部任务')) + '<span class="n mono">' + jobs.length + '</span></div><div class="card">' + rows(jobs, jobRow) + '</div>';
+    if (files.length) body += T('<div class="sec" style="margin-top:24px">文件<span class="n mono">') + files.length + '</span></div><div class="card">' + rows(files, function (f) { return fileRow(f, true); }) + '</div>';
+    return { title: T('搜索'), body: body, search: true };
   },
   settings: function () {
     var idn = CAT.identity;
     function fact(label, value) { return '<div class="fact"><div class="l">' + label + '</div><div class="v">' + value + '</div></div>'; }
     function link(label, note, to) { return '<button class="linkrow press" data-act="push" data-to="' + to + '"><span class="l">' + label + '<span>' + note + '</span></span><span class="chev">' + icon('right', 14, 2.2) + '</span></button>'; }
-    var looks = { system: '跟随系统', light: '浅色', dark: '深色' };
+    var looks = { system: T('跟随系统'), light: T('浅色'), dark: T('深色') };
     var body = '<div class="id"><div class="who"><span class="ava">' + esc(idn.name.charAt(0)) + '</span><div><b>' + esc(idn.name) + '</b><small class="mono">' + esc(idn.staffID) + ' · ' + esc(idn.department) + '</small></div></div><p>' + esc(idn.note) + '</p></div>' +
-      '<div class="sec">偏好</div><div class="card">' +
-      '<div class="fact"><div class="l">外观</div><div class="v sel-wrap"><span>' + looks[S.appearance] + '</span>' + icon('updown', 13) +
-        '<select data-change="appearance" id="appearance" aria-label="外观">' + ['system', 'light', 'dark'].map(function (k) { return '<option value="' + k + '"' + (S.appearance === k ? ' selected' : '') + '>' + looks[k] + '</option>'; }).join('') + '</select></div></div><div class="hair"></div>' +
-      '<div class="fact"><div class="l">默认工作区</div><div class="v sel-wrap"><span>' + esc(wsName(S.workspaceID)) + '</span>' + icon('updown', 13) + workspaceSelect(S.workspaceID, 'workspace') + '</div></div><div class="hair"></div>' +
-      '<button class="fact press" data-act="haptics" id="pref-haptics" style="width:100%" role="switch" aria-checked="' + (S.haptics ? 'true' : 'false') + '"><span class="l">触感反馈<span>' + (navigator.vibrate ? '切换页面、任务办好时轻震一下' : '这个浏览器不支持震动，开关不起作用') + '</span></span><span class="sw' + (S.haptics ? ' on' : '') + '"></span></button><div class="hair"></div>' +
-      fact('办好后通知', '未接入') + '</div><p class="hint">新任务默认存到「默认工作区」，发起时还可以改。通知要等接入公司的推送。</p>' +
-      '<div class="sec">账号</div><div class="card">' + fact('公司账号登录', '未接入') + '<div class="hair"></div>' + fact('和电脑端接着同一件事', '未接入') + '<div class="hair"></div>' + fact('修改密码', '在电脑端办') + '</div>' +
-      '<div class="sec">连接</div><div class="card">' + fact('演示服务', '不需要，规则在这个网页里') + '<div class="hair"></div>' + fact('模型', '未接入，按固定规则答复') + '<div class="hair"></div>' +
-        fact('数据存放', canStore ? '这台手机的浏览器' : '只在这次打开期间') + '</div>' +
-      (canStore ? '' : '<p class="hint">当前的打开方式不允许网页保存内容，关掉后办过的事不会留下。用浏览器打开可以保留。</p>') +
-      '<div class="sec">能力</div><div class="card">' + link('公司数据工具', '天眼查、Bloomberg 数据等，演示版未接入', 'tools') + '<div class="hair"></div>' + link('留在电脑端的功能', '管理后台、终端、PPT 工作台等', 'desktop') + '</div>' +
-      '<div class="sec">关于</div><div class="card">' + link('关于这个演示', '哪些是真的，哪些是替身', 'about') + '<div class="hair"></div>' + fact('版本', '<span class="mono">' + VERSION + '</span>') + '</div>' +
-      '<button class="plain" data-act="reset" id="reset">清空演示数据，重新开始</button>' +
-      '<button class="danger" data-act="sign-out" id="sign-out" style="margin-top:10px">退出登录</button>' +
-      '<p class="hint" style="text-align:center">退出后回到登录页。办过的事和文件留在这台手机的浏览器里，再进来还在。</p>';
-    return { title: '设置', body: body };
+      T('<div class="sec">偏好</div><div class="card">') +
+      T('<div class="fact"><div class="l">外观</div><div class="v sel-wrap"><span>') + looks[S.appearance] + '</span>' + icon('updown', 13) +
+        T('<select data-change="appearance" id="appearance" aria-label="外观">') + ['system', 'light', 'dark'].map(function (k) { return '<option value="' + k + '"' + (S.appearance === k ? ' selected' : '') + '>' + looks[k] + '</option>'; }).join('') + '</select></div></div><div class="hair"></div>' +
+      '<div class="fact"><div class="l">' + Z('语言', 'Language') + '</div><div class="v sel-wrap"><span>' + (EN ? 'English' : '中文') + '</span>' + icon('updown', 13) +
+        '<select data-change="lang" id="language" aria-label="Language"><option value="zh"' + (EN ? '' : ' selected') + '>中文</option><option value="en"' + (EN ? ' selected' : '') + '>English</option></select></div></div><div class="hair"></div>' +
+      T('<div class="fact"><div class="l">默认工作区</div><div class="v sel-wrap"><span>') + esc(wsName(S.workspaceID)) + '</span>' + icon('updown', 13) + workspaceSelect(S.workspaceID, 'workspace') + '</div></div><div class="hair"></div>' +
+      '<button class="fact press" data-act="haptics" id="pref-haptics" style="width:100%" role="switch" aria-checked="' + (S.haptics ? 'true' : 'false') + T('"><span class="l">触感反馈<span>') + (navigator.vibrate ? T('切换页面、任务办好时轻震一下') : T('这个浏览器不支持震动，开关不起作用')) + '</span></span><span class="sw' + (S.haptics ? ' on' : '') + '"></span></button><div class="hair"></div>' +
+      fact(T('办好后通知'), T('未接入')) + T('</div><p class="hint">新任务默认存到「默认工作区」，发起时还可以改。通知要等接入公司的推送。</p>') +
+      T('<div class="sec">账号</div><div class="card">') + fact(T('公司账号登录'), T('未接入')) + '<div class="hair"></div>' + fact(T('和电脑端接着同一件事'), T('未接入')) + '<div class="hair"></div>' + fact(T('修改密码'), T('在电脑端办')) + '</div>' +
+      T('<div class="sec">连接</div><div class="card">') + fact(T('演示服务'), T('不需要，规则在这个网页里')) + '<div class="hair"></div>' + fact(T('模型'), T('未接入，按固定规则答复')) + '<div class="hair"></div>' +
+        fact(T('数据存放'), canStore ? T('这台手机的浏览器') : T('只在这次打开期间')) + '</div>' +
+      (canStore ? '' : T('<p class="hint">当前的打开方式不允许网页保存内容，关掉后办过的事不会留下。用浏览器打开可以保留。</p>')) +
+      T('<div class="sec">能力</div><div class="card">') + link(T('公司数据工具'), T('天眼查、Bloomberg 数据等，演示版未接入'), 'tools') + '<div class="hair"></div>' + link(T('留在电脑端的功能'), T('管理后台、终端、PPT 工作台等'), 'desktop') + '</div>' +
+      T('<div class="sec">关于</div><div class="card">') + link(T('关于这个演示'), T('哪些是真的，哪些是替身'), 'about') + '<div class="hair"></div>' + fact(T('版本'), '<span class="mono">' + VERSION + '</span>') + '</div>' +
+      T('<button class="plain" data-act="reset" id="reset">清空演示数据，重新开始</button>') +
+      T('<button class="danger" data-act="sign-out" id="sign-out" style="margin-top:10px">退出登录</button>') +
+      T('<p class="hint" style="text-align:center">退出后回到登录页。办过的事和文件留在这台手机的浏览器里，再进来还在。</p>');
+    return { title: T('设置'), body: body };
   },
   tools: function () {
-    return { title: '公司数据工具', body: infoPage('这些工具在电脑端的 Sophon Agent 里已经有，由公司统一配置。演示版没有接入：问到相关的事，Sophon 会直接说明没有去查，不会产生查询或费用。', [['', [
-      ['天眼查', '查内地企业的主体信息、股东和诉讼。'],
-      ['Bloomberg 数据（Sophon Big Data）', '查证券的参考数据、历史价格和分红记录。不是实时行情，也不是新闻。'],
-      ['香港开放数据', '查 DATA.GOV.HK 上的数据集和公开文件。'],
-      ['GLEIF 法人识别', '核对法人识别编码（LEI）和已申报的母子公司关系。'],
-      ['腾讯会议', '管理会议和会议资料，需要本人先授权。']]]], '未接入') };
+    return { title: T('公司数据工具'), body: infoPage(T('这些工具在电脑端的 Sophon Agent 里已经有，由公司统一配置。演示版没有接入：问到相关的事，Sophon 会直接说明没有去查，不会产生查询或费用。'), [['', [
+      [T('天眼查'), T('查内地企业的主体信息、股东和诉讼。')],
+      [T('Bloomberg 数据（Sophon Big Data）'), T('查证券的参考数据、历史价格和分红记录。不是实时行情，也不是新闻。')],
+      [T('香港开放数据'), T('查 DATA.GOV.HK 上的数据集和公开文件。')],
+      [T('GLEIF 法人识别'), T('核对法人识别编码（LEI）和已申报的母子公司关系。')],
+      [T('腾讯会议'), T('管理会议和会议资料，需要本人先授权。')]]]], T('未接入')) };
   },
   desktop: function () {
-    return { title: '留在电脑端的功能', body: infoPage('下面这些在电脑端使用，手机上不做。', [['', [
-      ['管理后台', '账号、Skill 和插件的分发与管理。'],
-      ['服务器终端', '在自己的工作目录里运行命令。'],
-      ['接管本人浏览器', '让 Sophon 操作自己电脑上的 Chrome 或 Edge。'],
-      ['PPT 工作台', '生成和修改演示文稿。']]]]) };
+    return { title: T('留在电脑端的功能'), body: infoPage(T('下面这些在电脑端使用，手机上不做。'), [['', [
+      [T('管理后台'), T('账号、Skill 和插件的分发与管理。')],
+      [T('服务器终端'), T('在自己的工作目录里运行命令。')],
+      [T('接管本人浏览器'), T('让 Sophon 操作自己电脑上的 Chrome 或 Edge。')],
+      [T('PPT 工作台'), T('生成和修改演示文稿。')]]]]) };
   },
   about: function () {
-    return { title: '关于这个演示', body: infoPage('Sophon Agent 手机体验版（网页）。它照着 iPhone 演示版 2.0 做，方便在手机上点开就试。它只是一个网页文件，不连公司服务器，不调用模型。', [
-      ['真的在这个网页里发生', [
-        ['发起、点头、取消', '每一步都记在这台手机的浏览器里，退出再进、关掉重开都还在。'],
-        ['整理样件并生成文件', '网页里的规则逐行归类演示样件，生成一份文件，存进所选工作区。'],
-        ['切走再回来', '每件事定为 5 秒办完。切走或关掉网页后再回来，按到点的时间给出同一份结果。']]],
-      ['替身', [
-        ['演示身份', '不需要密码，不代表公司账号的登录方式。'],
-        ['答复', '按固定规则生成，不是模型写的。'],
-        ['资讯', '三条公开资料的中文摘录，不是实时新闻源。'],
-        ['这个网页', '它不是 iPhone App。滑动、键盘和返回用的是浏览器的，手感和原生 App 不一样。'],
-        ['手机里的照片和文件', '只取名字，不读内容，也不上传。']]],
-      ['还没验证', [
-        ['公司账号、真实模型、数据工具', '要等公司提供测试环境。'],
-        ['iPhone 原生 App', '目前只在模拟器里验证过，没有装到真机。'],
-        ['手机和电脑接着同一件事', '需要公司的会话接口。']]]]) };
+    return { title: T('关于这个演示'), body: infoPage(T('Sophon Agent 手机体验版（网页）。它照着 iPhone 演示版 2.0 做，方便在手机上点开就试。它只是一个网页文件，不连公司服务器，不调用模型。'), [
+      [T('真的在这个网页里发生'), [
+        [T('发起、点头、取消'), T('每一步都记在这台手机的浏览器里，退出再进、关掉重开都还在。')],
+        [T('整理样件并生成文件'), T('网页里的规则逐行归类演示样件，生成一份文件，存进所选工作区。')],
+        [T('切走再回来'), T('每件事定为 5 秒办完。切走或关掉网页后再回来，按到点的时间给出同一份结果。')]]],
+      [T('替身'), [
+        [T('演示身份'), T('不需要密码，不代表公司账号的登录方式。')],
+        [T('答复'), T('按固定规则生成，不是模型写的。')],
+        [T('资讯'), T('三条公开资料的中文摘录，不是实时新闻源。')],
+        [T('这个网页'), T('它不是 iPhone App。滑动、键盘和返回用的是浏览器的，手感和原生 App 不一样。')],
+        [T('手机里的照片和文件'), T('只取名字，不读内容，也不上传。')]]],
+      [T('还没验证'), [
+        [T('公司账号、真实模型、数据工具'), T('要等公司提供测试环境。')],
+        [T('iPhone 原生 App'), T('目前只在模拟器里验证过，没有装到真机。')],
+        [T('手机和电脑接着同一件事'), T('需要公司的会话接口。')]]]]) };
   }
 };
 function viewHTML(route) {
   var v = VIEWS[route.type](route);
   var head = v.search
-    ? '<label class="q">' + icon('search', 17) + '<input id="search-field" type="search" placeholder="搜任务和文件" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button data-act="clear-q" aria-label="清空" hidden>' + icon('x', 13, 2.4) + '</button></label>'
+    ? '<label class="q">' + icon('search', 17) + T('<input id="search-field" type="search" placeholder="搜任务和文件" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button data-act="clear-q" aria-label="清空" hidden>') + icon('x', 13, 2.4) + '</button></label>'
     : '<h1>' + v.title + '</h1><span class="sp"></span>';
-  return '<header class="nav"><button class="back press" data-act="back" aria-label="返回">' + icon('left', 18, 2.2) + '</button>' + head + '</header>' +
+  return T('<header class="nav"><button class="back press" data-act="back" aria-label="返回">') + icon('left', 18, 2.2) + '</button>' + head + '</header>' +
     '<div class="scroll vscroll"><div class="vwrap">' + v.body + '</div></div>' + (v.foot ? '<div class="vfoot' + (v.footClass ? ' ' + v.footClass : '') + '">' + v.foot + '</div>' : '');
 }
 
@@ -1232,7 +1299,7 @@ function syncFollow(layer) {
   var job = findJob(layer.route.id), el = layer.el, box = el.querySelector('.fu-text');
   if (!job || !box) return;
   var locked = active(last(job)), d = draftOf(job.id);
-  box.disabled = locked; box.placeholder = locked ? '办完这一轮后可以接着说' : '接着说…';
+  box.disabled = locked; box.placeholder = locked ? T('办完这一轮后可以接着说') : T('接着说…');
   el.querySelector('.plus').disabled = locked;
   el.querySelector('.send').className = 'send' + (!locked && d.text.trim() ? ' can' : '');
   var mat = el.querySelector('.fu-mat'), chipHTML = draftChip(job.id);
@@ -1279,18 +1346,18 @@ function addHTML(state) {
   if (state.shelf === 'files') {
     return S.files.length ? '<div class="card shelf">' + rows(S.files, function (f) {
       return shelfRow('pick-file', f.id, 'doc', f.name, wsName(f.workspaceID) + ' · ' + sizeText(f.size) + ' · ' + short(f.createdAt));
-    }) + '</div>' : '<p class="lead" style="padding-top:8px">工作区里还没有文件。带材料的任务办好后，成果会出现在这里。</p>';
+    }) + '</div>' : T('<p class="lead" style="padding-top:8px">工作区里还没有文件。带材料的任务办好后，成果会出现在这里。</p>');
   }
   if (state.shelf === 'jobs') {
     return others.length ? '<div class="card shelf">' + rows(others, function (j) {
-      return shelfRow('pick-job', j.id, glyph(statusOf(j), 20), j.title, wsName(j.workspaceID) + ' · ' + short(j.updatedAt) + ' · ' + j.rounds.length + ' 轮');
-    }) + '</div>' : '<p class="lead" style="padding-top:8px">还没有别的任务可以带进来。</p>';
+      return shelfRow('pick-job', j.id, glyph(statusOf(j), 20), j.title, wsName(j.workspaceID) + ' · ' + short(j.updatedAt) + ' · ' + j.rounds.length + T(' 轮'));
+    }) + '</div>' : T('<p class="lead" style="padding-top:8px">还没有别的任务可以带进来。</p>');
   }
   if (state.shelf === 'samples') {
     return '<div class="card shelf">' + rows(CAT.samples, function (s) {
       var open = state.opened === s.id;
-      return shelfRow('pick-sample', s.id, 'doc', s.name, s.note, '<span class="txtbtn" data-act="peek" data-id="' + esc(s.id) + '" role="button" style="display:flex;align-items:center;padding:0 4px">' + (open ? '收起' : '预览') + '</span>') +
-        (open ? '<div class="pre sel">' + esc(s.content || '（这份文件是空的）') + '</div>' : '');
+      return shelfRow('pick-sample', s.id, 'doc', s.name, s.note, '<span class="txtbtn" data-act="peek" data-id="' + esc(s.id) + '" role="button" style="display:flex;align-items:center;padding:0 4px">' + (open ? T('收起') : T('预览')) + '</span>') +
+        (open ? '<div class="pre sel">' + esc(s.content || T('（这份文件是空的）')) + '</div>' : '');
     }) + '</div>';
   }
   function tile(kind, iconName, label, attrs) {
@@ -1303,22 +1370,22 @@ function addHTML(state) {
   function tool(iconName, title, note) {
     return '<div class="row"><span class="ic">' + icon(iconName, 20) + '</span><span class="tx"><span class="t">' + title + '</span><span class="d">' + note + '</span></span></div>';
   }
-  return '<div class="tiles">' + tile('camera', 'camera', '拍照', 'accept="image/*" capture="environment"') + tile('photo', 'photo', '照片', 'accept="image/*"') + tile('doc', 'folder', '文件', '') + '</div>' +
-    '<p class="hint">手机里的照片和文件只带名字进来，内容不会离开这台手机。</p>' +
-    '<div class="sh">从 Sophon 里选</div><div class="card shelf">' + shelf('files', 'folder', '工作区文件', '办好的成果，可以再拿来用', S.files.length) + '<div class="hair"></div>' +
-    shelf('jobs', 'tray', '最近的任务', '把一件办过的事带进来', others.length) + '<div class="hair"></div>' + shelf('samples', 'doc', '演示样件', '演示用的虚构材料', CAT.samples.length) + '</div>' +
-    '<div class="sh" style="color:var(--primary)">公司数据<span class="tag soft">未接入</span></div><div class="card shelf dim">' + tool('building', '天眼查', '企业主体、股东、诉讼') + '<div class="hair"></div>' +
-    tool('chart', 'Bloomberg 数据', '证券参考数据、历史价格、分红') + '<div class="hair"></div>' + tool('globe', '香港开放数据', 'DATA.GOV.HK 的数据集') + '<div class="hair"></div>' +
-    tool('seal', 'GLEIF 法人识别', 'LEI 和母子公司关系') + '</div><p class="hint">这些工具电脑端已经有，由公司统一配置。演示版没接：问到相关的事，Sophon 会如实说没有去查，不产生查询或费用。</p>';
+  return '<div class="tiles">' + tile('camera', 'camera', T('拍照'), 'accept="image/*" capture="environment"') + tile('photo', 'photo', T('照片'), 'accept="image/*"') + tile('doc', 'folder', T('文件'), '') + '</div>' +
+    T('<p class="hint">手机里的照片和文件只带名字进来，内容不会离开这台手机。</p>') +
+    T('<div class="sh">从 Sophon 里选</div><div class="card shelf">') + shelf('files', 'folder', T('工作区文件'), T('办好的成果，可以再拿来用'), S.files.length) + '<div class="hair"></div>' +
+    shelf('jobs', 'tray', T('最近的任务'), T('把一件办过的事带进来'), others.length) + '<div class="hair"></div>' + shelf('samples', 'doc', Z('演示样件', 'Demo samples'), T('演示用的虚构材料'), CAT.samples.length) + '</div>' +
+    T('<div class="sh" style="color:var(--primary)">公司数据<span class="tag soft">未接入</span></div><div class="card shelf dim">') + tool('building', T('天眼查'), T('企业主体、股东、诉讼')) + '<div class="hair"></div>' +
+    tool('chart', T('Bloomberg 数据'), T('证券参考数据、历史价格、分红')) + '<div class="hair"></div>' + tool('globe', T('香港开放数据'), T('DATA.GOV.HK 的数据集')) + '<div class="hair"></div>' +
+    tool('seal', T('GLEIF 法人识别'), T('LEI 和母子公司关系')) + T('</div><p class="hint">这些工具电脑端已经有，由公司统一配置。演示版没接：问到相关的事，Sophon 会如实说没有去查，不产生查询或费用。</p>');
 }
 function openAdd(key) {
   blurAll();
   var el = document.createElement('div');
   el.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden';
-  el.innerHTML = '<div class="scrim" data-act="back"></div><div class="sheet" role="dialog" aria-label="添加"><div class="sheet-head"><button class="cl press" data-act="sheet-left" aria-label="关闭"></button><b></b></div><div class="sheet-body"></div></div>';
+  el.innerHTML = T('<div class="scrim" data-act="back"></div><div class="sheet" role="dialog" aria-label="添加"><div class="sheet-head"><button class="cl press" data-act="sheet-left" aria-label="关闭"></button><b></b></div><div class="sheet-body"></div></div>');
   var sheet = el.querySelector('.sheet'), head = el.querySelector('.sheet-head'), body = el.querySelector('.sheet-body'), scrim = el.querySelector('.scrim');
   var state = { key: key, shelf: 'root', opened: null }, detent = 'half';
-  var titles = { root: '添加', files: '工作区文件', jobs: '最近的任务', samples: '演示样件' };
+  var titles = { root: T('添加'), files: T('工作区文件'), jobs: T('最近的任务'), samples: Z('演示样件', 'Demo samples') };
   // 半屏停在「从 Sophon 里选」那一组刚好露全的位置。
   function halfOffset() {
     var height = sheet.offsetHeight, group = body.querySelector('.shelf');
@@ -1333,7 +1400,7 @@ function openAdd(key) {
   function paint() {
     head.querySelector('b').textContent = titles[state.shelf];
     head.querySelector('.cl').innerHTML = state.shelf === 'root' ? icon('x', 16, 2.2) : icon('left', 18, 2.2);
-    head.querySelector('.cl').setAttribute('aria-label', state.shelf === 'root' ? '关闭' : '返回');
+    head.querySelector('.cl').setAttribute('aria-label', state.shelf === 'root' ? T('关闭') : T('返回'));
     body.innerHTML = addHTML(state);
   }
   var layer = { kind: 'sheet', el: el, state: state, paint: paint,
@@ -1388,7 +1455,7 @@ function dialog(message, okLabel, onOK) {
   blurAll();
   var el = document.createElement('div');
   el.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:0';
-  el.innerHTML = '<div class="scrim" data-act="back"></div><div class="dialog" role="alertdialog"><div class="box"><p>' + esc(message) + '</p><button class="red" data-act="dialog-ok">' + esc(okLabel) + '</button></div><button class="cancel" data-act="back">取消</button></div>';
+  el.innerHTML = '<div class="scrim" data-act="back"></div><div class="dialog" role="alertdialog"><div class="box"><p>' + esc(message) + '</p><button class="red" data-act="dialog-ok">' + esc(okLabel) + T('</button></div><button class="cancel" data-act="back">取消</button></div>');
   pushLayer({ kind: 'dialog', el: el, ok: onOK,
     show: function () { el.querySelector('.scrim').classList.add('in'); el.querySelector('.dialog').classList.add('in'); },
     hide: function () { el.querySelector('.scrim').classList.remove('in'); el.querySelector('.dialog').classList.remove('in'); } });
@@ -1469,7 +1536,8 @@ var FX = (function () {
       }
       return false;
     }
-    while (hits() && d > 120) d -= 8;
+    while (hits() && d > 96) d -= 8;
+    cv.style.visibility = hits() ? 'hidden' : '';   // 屏幕太小、缩到最小还压字，就不放球
     var side = d / 0.62;
     cv.style.width = cv.style.height = side + 'px';
     cv.style.left = (x - side / 2) + 'px'; cv.style.top = (y - side / 2) + 'px';
@@ -1524,6 +1592,13 @@ function restart(delay) {
   setTimeout(function () { location.reload(); }, delay);
   return true;
 }
+// 换语言：记下来，重新载入。网址里带着 ?lang= 的话去掉，以这次选的为准。
+function setLang(lang) {
+  if (lang !== 'en' && lang !== 'zh' || lang === LANG) return;
+  S.lang = lang; save(); unwindAll();
+  var bare = location.href.split('#')[0].split('?')[0];
+  setTimeout(function () { location.replace(canStore ? bare : bare + '?lang=' + lang); }, 300);
+}
 function showSignedIn() {
   login.hidden = true; login.innerHTML = ''; shell.hidden = false; paintChrome();
   renderTabs(); renderNews(); refreshAll();
@@ -1548,12 +1623,14 @@ var ACT = {
   'sign-in': function () {
     FX.leave(function () { S.signedIn = true; save(); if (!restart(0)) { showSignedIn(); FX.arrive(); } });
   },
+  'lang-en': function () { setLang('en'); },
+  'lang-zh': function () { setLang('zh'); },
   'sign-out': function () {
-    dialog('退出演示身份？', '退出登录', function () { S.signedIn = false; save(); unwindAll(); showLogin(); restart(400); });
+    dialog(T('退出演示身份？'), T('退出登录'), function () { S.signedIn = false; save(); unwindAll(); showLogin(); restart(400); });
   },
   reset: function () {
-    dialog('清空这台手机上办过的事、文件和草稿，回到登录页？', '清空并重新开始', function () {
-      var look = S.appearance; S = fresh(); S.appearance = look; ui.target = null; ui.sources = {}; ui.wsTab = 'files';
+    dialog(T('清空这台手机上办过的事、文件和草稿，回到登录页？'), T('清空并重新开始'), function () {
+      var look = S.appearance, lang = S.lang; S = fresh(); S.appearance = look; if (lang) S.lang = lang; ui.target = null; ui.sources = {}; ui.wsTab = 'files';
       save(); unwindAll(); showLogin(); restart(400);
     });
   },
@@ -1577,8 +1654,8 @@ var ACT = {
   starter: function (el) {
     var d = draftOf('new');
     if (draftEmpty(d)) setDraft('new', el.getAttribute('data-which') === 'a'
-      ? { text: '整理这份工作记录', sampleID: 'sample-a', articleID: null, attachment: null }
-      : { text: '查一下腾讯控股的股东', sampleID: null, articleID: null, attachment: null });
+      ? { text: T('整理这份工作记录'), sampleID: 'sample-a', articleID: null, attachment: null }
+      : { text: T('查一下腾讯控股的股东'), sampleID: null, articleID: null, attachment: null });
     renderCompose(); focusInput('new');
   },
   plus: function (el) { if (!el.disabled) openAdd(el.getAttribute('data-key')); },
@@ -1623,7 +1700,7 @@ var ACT = {
   // 就一条资讯接着问：挂到新任务的草稿上，回到任务页，光标进输入条。原来没写完的字不动。
   bring: function (el) {
     var id = el.getAttribute('data-id'), d = draftOf('new');
-    d = { text: d.text.trim() ? d.text : '读一下这条，告诉我要点和要留意的地方。', sampleID: null, articleID: id, attachment: null };
+    d = { text: d.text.trim() ? d.text : T('读一下这条，告诉我要点和要留意的地方。'), sampleID: null, articleID: id, attachment: null };
     setDraft('new', d);
     if (WS['ws-research']) ui.target = 'ws-research';
     unwindAll(); setPage(1, false); renderCompose(); focusInput('new');
@@ -1656,12 +1733,13 @@ app.addEventListener('change', function (event) {
   if (what === 'target') { ui.target = el.value; renderCompose(); }
   else if (what === 'workspace') { S.workspaceID = el.value; save(); refreshAll(); }
   else if (what === 'appearance') { S.appearance = el.value; save(); applyTheme(); refreshAll(); }
+  else if (what === 'lang') setLang(el.value);
   else if (what === 'local') {
     // 手机里的照片和文件：只取名字，不读内容，不上传。
     var file = el.files && el.files[0], kind = el.getAttribute('data-kind');
     if (!file) return;
     var ext = (/\.([A-Za-z0-9]{1,5})$/.exec(file.name || '') || [0, 'jpg'])[1].toLowerCase();
-    var name = kind === 'camera' ? '刚拍的照片.jpg' : kind === 'photo' ? '相册照片.' + ext : (file.name || '文件').replace(/\s+/g, ' ').slice(0, 200);
+    var name = kind === 'camera' ? T('刚拍的照片.jpg') : kind === 'photo' ? T('相册照片.') + ext : (file.name || Z('文件', 'File')).replace(/\s+/g, ' ').slice(0, 200);
     el.value = '';
     attach({ attachment: { kind: kind, id: null, name: name } });
   }
@@ -1698,6 +1776,13 @@ setInterval(tick, 300);
 document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
 
 // ---------- 开始 ----------
+if (EN) {
+  document.documentElement.lang = 'en';
+  document.title = 'Sophon Agent mobile preview';
+  [['account', 'aria-label'], ['compose-plus', 'aria-label'], ['compose-send', 'aria-label'], ['compose-text', 'aria-label'], ['compose-text', 'placeholder']].forEach(function (pair) {
+    var el = byId(pair[0]); el.setAttribute(pair[1], seg(el.getAttribute(pair[1])));
+  });
+}
 byId('account').innerHTML = icon('gear', 23, 1.6);
 byId('compose-plus').querySelector('i').innerHTML = icon('plus', 18, 2.2);
 byId('compose-send').querySelector('i').innerHTML = icon('up', 19, 2.6);
@@ -1706,7 +1791,7 @@ settle();
 app.hidden = false;
 fit();
 if (S.signedIn) { showSignedIn(); FX.arrive(); } else showLogin();
-window.__sophonDemo = { version: VERSION, state: function () { return S; } };
+window.__sophonDemo = { version: VERSION, lang: LANG, state: function () { return S; } };
 })();
 </script>
 </body>
