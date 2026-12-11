@@ -364,9 +364,7 @@ svg{display:block;flex:none}
 @keyframes wash{from{background-color:var(--accentSoft)}to{background-color:transparent}}
 canvas.orb{display:block;pointer-events:none}
 #login{overflow-x:hidden}
-#login canvas.big{position:absolute;z-index:0;color:#fff;width:112vw;height:112vw;max-width:580px;max-height:580px;right:-18vw;top:50%;margin-top:-52vw}
-@media (min-width:520px){#login canvas.big{right:-94px;margin-top:-270px}}
-@media (max-height:700px){#login canvas.big{opacity:.42}}
+#login canvas.big{position:absolute;z-index:0;color:#fff;left:0;top:0;width:0;height:0}
 #login .in{position:relative;z-index:1}
 #login .in > *{animation:focus .7s cubic-bezier(.2,.7,.2,1) backwards}
 #login .in > :nth-child(2){animation-delay:.06s}
@@ -838,6 +836,7 @@ function fit() {
   app.style.height = (vv ? vv.height : window.innerHeight) + 'px';
   app.style.top = (vv ? vv.offsetTop : 0) + 'px';
   if (!shell.hidden) pager.scrollLeft = ui.page * pager.clientWidth;
+  if (!login.hidden && typeof FX !== 'undefined') FX.place();
 }
 
 // ---------- 各块内容 ----------
@@ -1447,6 +1446,34 @@ var FX = (function () {
     requestAnimationFrame(loop);
   }
   function kick() { if (running) return; running = true; requestAnimationFrame(loop); }
+  // 登录页的大球放在标语和身份行之间的空处，靠右，整个露出来。先按空处的大小定，压到上面的字就缩小，直到不压。
+  function place() {
+    var cv = login.querySelector('canvas.big'), gap = login.querySelector('.gap');
+    if (!cv || !gap) return;
+    var col = gap.parentNode, h = gap.offsetHeight, base = login.getBoundingClientRect(), boxes = [], i, j;
+    var els = col.querySelectorAll('h1,.tags,.line');
+    for (i = 0; i < els.length; i++) {
+      var range = document.createRange(); range.selectNodeContents(els[i]);
+      var rects = range.getClientRects();
+      for (j = 0; j < rects.length; j++) {
+        boxes.push([rects[j].left - base.left - 12, rects[j].top - base.top + login.scrollTop - 12,
+                    rects[j].right - base.left + 12, rects[j].bottom - base.top + login.scrollTop + 12]);
+      }
+    }
+    var right = col.offsetLeft + col.clientWidth - 16, bottom = gap.offsetTop + h - 14, d = Math.min(260, h + 90), x, y;
+    function hits() {
+      x = right - d / 2; y = bottom - d / 2;
+      for (var k = 0; k < boxes.length; k++) {
+        var box = boxes[k], nx = Math.max(box[0], Math.min(x, box[2])), ny = Math.max(box[1], Math.min(y, box[3]));
+        if ((nx - x) * (nx - x) + (ny - y) * (ny - y) < d * d / 4) return true;
+      }
+      return false;
+    }
+    while (hits() && d > 120) d -= 8;
+    var side = d / 0.62;
+    cv.style.width = cv.style.height = side + 'px';
+    cv.style.left = (x - side / 2) + 'px'; cv.style.top = (y - side / 2) + 'px';
+  }
   // 光：三团颜色从底下升上来，再收到屏幕边缘散掉。
   var box = null, timer = 0;
   function glow(kind, ms) {
@@ -1486,7 +1513,7 @@ var FX = (function () {
     if (lines.length) lines[lines.length - 1].classList.add('draw');
     if (nodes.length > 1) nodes[nodes.length - 1].classList.add('popn');
   }
-  return { kick: kick, glow: glow, leave: leave, arrive: arrive, turn: turn };
+  return { kick: kick, place: place, glow: glow, leave: leave, arrive: arrive, turn: turn };
 })();
 
 // ---------- 进出 ----------
@@ -1502,7 +1529,7 @@ function showSignedIn() {
   renderTabs(); renderNews(); refreshAll();
   ui.page = 1; fit();
 }
-function showLogin() { shell.hidden = true; login.hidden = false; paintChrome(); renderLogin(); FX.kick(); }
+function showLogin() { shell.hidden = true; login.hidden = false; paintChrome(); renderLogin(); FX.place(); FX.kick(); }
 function setPage(index, smooth) {
   var left = index * pager.clientWidth;
   if (smooth && pager.scrollTo) { try { pager.scrollTo({ left: left, behavior: 'smooth' }); } catch (e) { pager.scrollLeft = left; } }
